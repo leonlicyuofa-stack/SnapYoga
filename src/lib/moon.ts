@@ -60,17 +60,17 @@ export interface Prize {
   img: string; // spaces pre-encoded for <img src>
 }
 
-// Yoga-collection prize pool (the EQ_ product art in /public/images).
+// Yoga-collection prize pool (the collectible_ product art in /public/images).
 export const PRIZE_POOL: Prize[] = [
-  { id: 'mat',     name: 'Yoga Mat',           img: '/images/EQ_Yoga%20Matt.png' },
-  { id: 'block',   name: 'Yoga Block',         img: '/images/EQ_Yoga_Block.png' },
-  { id: 'strap',   name: 'Yoga Strap',         img: '/images/EQ_Yoga_Strap.png' },
-  { id: 'wheel',   name: 'Yoga Wheel',         img: '/images/EQ_Yoga_Wheel.png' },
-  { id: 'socks',   name: 'Grip Socks',         img: '/images/EQ_Yoga_Grip_Socks.png' },
-  { id: 'towel',   name: 'Yoga Towel',         img: '/images/EQ_Yoga_Towels.png' },
-  { id: 'bottle',  name: 'Water Bottle',       img: '/images/EQ_Yoga%20Bottle.png' },
-  { id: 'cushion', name: 'Meditation Cushion', img: '/images/EQ_Meditation%20Cushion.png' },
-  { id: 'ball',    name: 'Stability Ball',     img: '/images/EQ_Yoga_Stability%20Ball.png' },
+  { id: 'mat',     name: 'Yoga Mat',           img: '/images/collectible_Yoga%20Matt.png' },
+  { id: 'block',   name: 'Yoga Block',         img: '/images/collectible_Yoga_Block.png' },
+  { id: 'strap',   name: 'Yoga Strap',         img: '/images/collectible_Yoga_Strap.png' },
+  { id: 'wheel',   name: 'Yoga Wheel',         img: '/images/collectible_Yoga_Wheel.png' },
+  { id: 'socks',   name: 'Grip Socks',         img: '/images/collectible_Yoga_Grip_Socks.png' },
+  { id: 'towel',   name: 'Yoga Towel',         img: '/images/collectible_Yoga_Towels.png' },
+  { id: 'bottle',  name: 'Water Bottle',       img: '/images/collectible_Yoga%20Bottle.png' },
+  { id: 'cushion', name: 'Meditation Cushion', img: '/images/collectible_Meditation%20Cushion.png' },
+  { id: 'ball',    name: 'Stability Ball',     img: '/images/collectible_Yoga_Stability%20Ball.png' },
 ];
 
 function hashString(s: string): number {
