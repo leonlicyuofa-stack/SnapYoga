@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SnapYoga — Listen · Guide · Activate</title>
+<meta name="description" content="SnapYoga reads one pose and sends back a score and a note in plain words. Streaks, habits and collectibles that breathe rather than blink. Free on iOS and Android.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SnapYoga marketing site
+   The page alternates between the brand's two grounds — lavender
+   morning and amber-lit evening — as full-width bands. Every
+   component is built once and rendered in both.
+   ============================================================ */
+
+:root {
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --radius: 20px;
+  --maxw: 1140px;
+  --plate: radial-gradient(120% 100% at 50% 20%, rgba(255,248,235,0.95) 0%, rgba(243,232,214,0.90) 100%);
+  --ramp-2: #C88C5A;
+  --ramp-3: #B4BE78;
+}
+
+/* ---- The two grounds. Every band and both split panes read from these. ---- */
+.band-light, .theme-light {
+  --ground: linear-gradient(175deg,#B0B5C0 0%,#9DA4B0 35%,#A8A0BC 70%,#9B96B5 100%);
+  --accent: #320E3B;
+  --accent-strong: #320E3B;
+  --accent-soft: rgba(50,14,59,0.55);
+  --accent-faint: rgba(50,14,59,0.16);
+  --title-on-ground: rgba(255,248,235,0.96);
+  --text-strong: #320E3B;
+  --text-body: rgba(50,14,59,0.80);
+  --text-muted: rgba(50,14,59,0.58);
+  --glass-fill: linear-gradient(160deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.11) 100%);
+  --glass-line: rgba(255,255,255,0.40);
+  --glass-edge: rgba(255,255,255,0.65);
+  --glass-shadow: 0 18px 40px -22px rgba(30,10,40,0.55);
+  --inset-fill: rgba(255,255,255,0.16);
+  --inset-line: rgba(255,255,255,0.30);
+  --btn-fill: #320E3B;
+  --btn-fill-hover: #43154f;
+  --btn-text: rgba(255,248,235,0.96);
+  --track: rgba(50,14,59,0.16);
+  --green: #3B6D11;
+  --terracotta: #A8531C;
+}
+.band-dark, .theme-dark {
+  --ground: linear-gradient(175deg,#1a1210 0%,#0D1821 55%,#1a0f1e 100%);
+  --accent: rgba(193,154,107,0.85);
+  --accent-strong: rgba(193,154,107,0.95);
+  --accent-soft: rgba(193,154,107,0.55);
+  --accent-faint: rgba(193,154,107,0.18);
+  --title-on-ground: rgba(255,240,215,0.92);
+  --text-strong: rgba(255,240,215,0.90);
+  --text-body: rgba(255,240,215,0.66);
+  --text-muted: rgba(255,240,215,0.44);
+  --glass-fill: linear-gradient(160deg, rgba(255,240,215,0.07) 0%, rgba(255,240,215,0.035) 100%);
+  --glass-line: rgba(193,154,107,0.18);
+  --glass-edge: rgba(255,240,215,0.14);
+  --glass-shadow: 0 20px 46px -26px rgba(0,0,0,0.85);
+  --inset-fill: rgba(255,240,215,0.05);
+  --inset-line: rgba(193,154,107,0.14);
+  --btn-fill: rgba(193,154,107,0.22);
+  --btn-fill-hover: rgba(193,154,107,0.32);
+  --btn-text: rgba(255,240,215,0.92);
+  --track: rgba(255,240,215,0.10);
+  --green: rgba(160,195,130,0.95);
+  --terracotta: rgba(200,140,90,0.95);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: #9B96B5;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+
+.band { background: var(--ground); color: var(--text-body); }
+.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding-inline: 20px; }
+.pad { padding-block: 62px; }
+@media (min-width: 900px) { .pad { padding-block: 92px; } }
+
+/* ---- Type ---- */
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; margin: 0; letter-spacing: 0.01em; }
+p { margin: 0; line-height: 1.65; }
+a { color: inherit; }
+
+.eyebrow {
+  font-family: var(--sans); font-weight: 600; font-size: 10px;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--accent-strong); margin: 0 0 14px;
+}
+.section-title { font-size: 31px; font-weight: 600; color: var(--text-strong); line-height: 1.14; }
+@media (min-width: 900px) { .section-title { font-size: 42px; } }
+.section-lede { margin-top: 14px; font-size: 15px; color: var(--text-body); max-width: 48ch; }
+.section-head { margin-bottom: 34px; }
+.head-split { display: grid; gap: 16px; align-items: end; }
+@media (min-width: 880px) { .head-split { grid-template-columns: 1fr auto; } }
+
+/* ---- Glass, the universal surface ---- */
+.glass {
+  position: relative; border-radius: var(--radius);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--serif); font-size: 17px; font-weight: 500;
+  padding: 13px 28px; border-radius: 999px; border: 1px solid transparent;
+  text-decoration: none; cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+.btn-primary { background: var(--btn-fill); color: var(--btn-text); box-shadow: 0 10px 26px -14px rgba(10,4,14,0.8); }
+.band-dark .btn-primary { border-color: rgba(193,154,107,0.34); }
+.btn-primary:hover { background: var(--btn-fill-hover); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--text-strong); border-color: var(--accent-soft); }
+.btn-ghost:hover { transform: translateY(-1px); border-color: var(--accent); }
+.btn-sm { font-size: 15px; padding: 9px 20px; }
+.arrow-btn {
+  width: 38px; height: 38px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--btn-fill); color: var(--btn-text); border: 1px solid transparent;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.band-dark .arrow-btn { border-color: rgba(193,154,107,0.30); }
+.arrow-btn svg { width: 15px; height: 15px; }
+a:hover > .arrow-btn, .tile:hover .arrow-btn { transform: translateX(2px); background: var(--btn-fill-hover); }
+
+/* ---- Store buttons ---- */
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.store {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 11px 22px 11px 18px; border-radius: 999px;
+  background: var(--btn-fill); color: var(--btn-text);
+  border: 1px solid transparent; text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.band-dark .store { border-color: rgba(193,154,107,0.34); }
+.store:hover { background: var(--btn-fill-hover); transform: translateY(-1px); }
+.store svg { width: 22px; height: 22px; flex: none; }
+.store i { font-style: normal; display: block; font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.72; }
+.store b { font-family: var(--serif); font-size: 17px; font-weight: 500; line-height: 1.2; }
+
+/* ---- Pills ---- */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--serif); font-size: 13px; padding: 4px 12px;
+  border-radius: 999px; border: 1px solid var(--accent-faint);
+  color: var(--text-strong); background: var(--inset-fill);
+}
+.pill-tier { border-color: var(--accent-soft); color: var(--accent); }
+
+/* ---- The orbit ---- */
+.orbit { position: relative; display: flex; align-items: center; justify-content: center; }
+.orbit-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed var(--accent-faint); }
+.orbit-spin { position: absolute; top: 50%; left: 50%; width: 0; height: 0; animation: orbitSpin 14s linear infinite; }
+.orbit-dot { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); top: -35px; left: -2.5px; }
+@keyframes orbitSpin { to { transform: rotate(360deg); } }
+.breathe { animation: breathe 5s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---- Artwork plates: the illustrations ship on white, so they
+        multiply into a cream plate instead of glaring off the page. ---- */
+.plate { background: var(--plate); overflow: hidden; border-radius: var(--radius); }
+.plate img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transform: scale(1.06); }
+
+/* ============================ Band dividers ============================
+   Bands don't butt up against each other in straight lines — each handover
+   is a soft curve drawn in the colour of the band arriving. The fills match
+   the gradient ends exactly: light runs #B0B5C0 -> #9B96B5, dark #1a1210 -> #1a0f1e.
+   ======================================================================== */
+.wave { line-height: 0; margin-block: -1px; }
+.wave svg { display: block; width: 100%; height: 54px; }
+@media (min-width: 760px) { .wave svg { height: 86px; } }
+.wave-to-dark { background: #9B96B5; }
+.wave-to-light { background: #1a0f1e; }
+
+/* soft organic washes drifting behind the content */
+.band { position: relative; overflow: clip; } /* clip, not hidden: hidden makes each band a scroll container and breaks anchor links */
+.blob {
+  position: absolute; pointer-events: none; z-index: 0;
+  border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%;
+  filter: blur(46px); opacity: 0.5;
+}
+.band > section, .band > footer { position: relative; z-index: 1; }
+
+/* anchor targets clear the sticky bar instead of hiding under it */
+#top, #why, #how, #practice, #loop, #collectibles, #themes, #get-the-app, #pricing, #faq, #contact, #community { scroll-margin-top: 96px; }
+
+/* ============================ Header ============================ */
+/* the bar lives outside the bands — a band has overflow:hidden for its blob,
+   which would stop position:sticky working at all */
+header {
+  position: sticky; top: 0; z-index: 60; padding: 12px 0;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+header.scrolled {
+  background: rgba(155,150,181,0.62);
+  border-bottom-color: rgba(255,255,255,0.28);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.header-row { display: flex; align-items: center; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; }
+.brand-mark {
+  width: 46px; height: 46px; flex: none; border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.45);
+  box-shadow: 0 10px 22px -14px rgba(30,10,40,0.8);
+}
+@media (min-width: 900px) { .brand-mark { width: 54px; height: 54px; border-radius: 16px; } }
+.brand-mark img { display: block; width: 100%; height: 100%; }
+.lockup { display: flex; flex-direction: column; gap: 3px; }
+.wordmark { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4vw, 44px); line-height: 1; color: var(--title-on-ground); text-decoration: none; }
+.lockup .tagline {
+  font-family: var(--sans); font-weight: 600; font-size: 9px; white-space: nowrap;
+  letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,248,235,0.85);
+}
+.nav { display: none; gap: 26px; }
+@media (min-width: 940px) { .nav { display: flex; } }
+.nav a {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,248,235,0.80); text-decoration: none; transition: color 0.3s ease;
+}
+.nav a:hover { color: rgba(255,248,235,1); }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 50%; flex: none;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.34);
+  color: var(--accent); transition: background 0.3s ease;
+}
+@media (min-width: 620px) { .icon-btn { display: inline-flex; } }
+.icon-btn:hover { background: rgba(255,255,255,0.3); }
+.icon-btn svg { width: 16px; height: 16px; }
+
+/* ============================ Hero ============================ */
+.hero { padding-block: 26px 8px; }
+.hero-top { display: grid; gap: 22px; align-items: end; }
+@media (min-width: 900px) { .hero-top { grid-template-columns: 1.15fr 0.85fr; gap: 48px; } }
+.hero h1 { font-size: 40px; font-weight: 500; line-height: 1.08; color: var(--title-on-ground); }
+@media (min-width: 900px) { .hero h1 { font-size: 58px; } }
+.hero h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+.hero-aside { display: flex; flex-direction: column; gap: 22px; }
+.hero-sub { font-size: 14.5px; line-height: 1.7; color: rgba(255,248,235,0.86); max-width: 46ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .btn-ghost { color: var(--title-on-ground); border-color: rgba(255,248,235,0.45); }
+.hero .btn-ghost:hover { border-color: rgba(255,248,235,0.9); }
+/* pill with a leading arrow disc, as on the reference */
+.btn-lead { padding-left: 8px; }
+.btn-arrow { width: 32px; height: 32px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,248,235,0.94); color: #320E3B; }
+.band-dark .btn-arrow { background: rgba(193,154,107,0.85); color: #1a1210; }
+.btn-arrow svg { width: 14px; height: 14px; }
+
+/* the wide hero shot, with the product moment floating on it */
+.hero-art { position: relative; margin-top: 34px; }
+.hero-shot { aspect-ratio: 4 / 3; border: 1px solid rgba(255,255,255,0.4); box-shadow: var(--glass-shadow); }
+@media (min-width: 760px) { .hero-shot { aspect-ratio: 16 / 8; } }
+.hero-shot img { object-position: center 42%; }
+
+.chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 9px 15px; border-radius: 999px; background: rgba(255,248,235,0.86); border: 1px solid rgba(255,255,255,0.7); box-shadow: 0 12px 30px -16px rgba(30,10,40,0.7); backdrop-filter: blur(10px); color: #320E3B; }
+.chip b { display: block; font-family: var(--serif); font-size: 16px; font-weight: 600; line-height: 1.1; }
+.chip span { display: block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(50,14,59,0.62); }
+.chip-score { right: 16px; bottom: 18px; }
+.chip-people { left: 16px; bottom: 18px; }
+.chip-live { left: 16px; top: 18px; }
+.dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--ramp-3); }
+.faces { display: flex; }
+.faces i { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,248,235,0.9); margin-left: -8px; }
+.faces i:first-child { margin-left: 0; }
+.mini-ring { position: relative; width: 38px; height: 38px; flex: none; }
+.mini-ring svg { transform: rotate(-90deg); }
+.mini-ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 14px; }
+
+/* ---- Stats, sitting straight on the ground ---- */
+.stats-row { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 44px; }
+@media (min-width: 720px) { .stats-row { grid-template-columns: repeat(3, 1fr); gap: 0; } }
+.stat { text-align: center; position: relative; padding: 4px 16px; }
+@media (min-width: 720px) { .stat + .stat::before { content: ""; position: absolute; left: 0; top: 10%; bottom: 10%; width: 1px; background: var(--accent-faint); } }
+.stat b { display: block; font-family: var(--serif); font-size: 38px; font-weight: 500; font-style: italic; color: var(--text-strong); line-height: 1; }
+.stat b i { font-size: 17px; font-style: italic; color: var(--text-muted); margin-left: 2px; }
+.stat span { display: block; margin-top: 10px; font-size: 12px; color: var(--text-body); }
+
+/* ============================ Why (columns) ============================ */
+.why-row { display: grid; gap: 28px; margin-top: 40px; }
+@media (min-width: 680px) { .why-row { grid-template-columns: repeat(2, 1fr); gap: 34px 30px; } }
+@media (min-width: 1000px) { .why-row { grid-template-columns: repeat(4, 1fr); gap: 0; } }
+.why-col { position: relative; padding: 0 4px; }
+@media (min-width: 1000px) { .why-col { padding: 0 26px; } .why-col + .why-col::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: var(--accent-faint); } }
+.why-ico { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--inset-fill); border: 1px solid var(--inset-line); color: var(--accent-strong); margin-bottom: 16px; }
+.why-ico svg { width: 19px; height: 19px; }
+.why-col h3 { font-size: 19px; font-weight: 600; color: var(--text-strong); margin-bottom: 8px; }
+.why-col p { font-size: 13.5px; color: var(--text-body); }
+
+/* ---- The journey: numbered stops on one thread ---- */
+.journey-head { margin-top: 74px; }
+.journey { display: grid; gap: 26px; margin-top: 40px; }
+@media (min-width: 900px) { .journey { grid-template-columns: repeat(5, 1fr); gap: 0; } }
+.j-step { position: relative; text-align: center; padding: 0 12px; }
+@media (min-width: 900px) { .j-step::after { content: ""; position: absolute; top: 25px; left: calc(50% + 34px); right: calc(-50% + 34px); height: 1px; background: var(--accent-faint); } .j-step:last-child::after { display: none; } }
+.j-num { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; font-family: var(--serif); font-size: 17px; color: var(--accent-strong); background: var(--inset-fill); border: 1px solid var(--accent-faint); margin-bottom: 16px; }
+.j-step h4 { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--text-strong); margin-bottom: 7px; }
+.j-step p { font-size: 13px; color: var(--text-body); max-width: 26ch; margin: 0 auto; }
+
+/* ============================ Steps ============================ */
+.steps { display: grid; gap: 16px; }
+@media (min-width: 820px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.step { padding: 26px 22px; }
+.step-num {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 19px;
+  background: var(--btn-fill); color: var(--btn-text); margin-bottom: 22px;
+}
+.band-dark .step-num { border: 1px solid rgba(193,154,107,0.30); }
+.step h3 { font-size: 22px; font-weight: 600; color: var(--text-strong); margin-bottom: 8px; }
+.step p { font-size: 14px; color: var(--text-body); }
+
+/* ============================ Mosaic ============================ */
+.mosaic { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 168px; }
+@media (min-width: 900px) { .mosaic { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 185px; } }
+.tile { position: relative; overflow: hidden; border-radius: var(--radius); text-decoration: none; }
+.tile.big { grid-column: span 2; grid-row: span 2; }
+.tile.wide { grid-column: span 2; }
+.tile-cap {
+  position: absolute; left: 12px; right: 12px; bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 13px; border-radius: 16px;
+  background: rgba(255,248,235,0.88); border: 1px solid rgba(255,255,255,0.7);
+  backdrop-filter: blur(8px); color: #320E3B;
+}
+.tile-cap h4 { font-family: var(--serif); font-size: 16px; font-weight: 600; line-height: 1.15; }
+.tile-cap p { font-size: 11.5px; color: rgba(50,14,59,0.66); margin-top: 2px; }
+.tile-cap .arrow-btn { margin-left: auto; width: 32px; height: 32px; background: #320E3B; color: rgba(255,248,235,0.96); }
+.tile-note { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 24px 22px; }
+.tile-note h4 { font-family: var(--serif); font-size: 21px; font-weight: 600; color: var(--text-strong); }
+.tile-note p { font-size: 13px; color: var(--text-body); }
+
+/* ============================ Loop ============================ */
+.loop-grid { display: grid; gap: 16px; }
+@media (min-width: 900px) { .loop-grid { grid-template-columns: 1fr 1fr; } }
+.panel { padding: 26px 22px; }
+.streak-row { display: flex; align-items: baseline; gap: 12px; }
+.streak-num { font-family: var(--serif); font-size: 54px; font-weight: 500; line-height: 1; color: var(--text-strong); }
+.streak-label { font-size: 12px; letter-spacing: 0.1em; color: var(--text-muted); }
+.week { display: flex; gap: 8px; margin-top: 22px; }
+.day { flex: 1; text-align: center; }
+.day i { display: block; height: 34px; border-radius: 12px; background: var(--track); margin-bottom: 8px; }
+.day.on i { background: var(--accent); opacity: 0.82; }
+.day.today i { background: var(--accent); box-shadow: inset 0 1px 0 var(--glass-edge); }
+.day span { font-size: 9px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+.panel-note { margin-top: 20px; font-size: 13px; color: var(--text-muted); }
+.habit { display: flex; flex-direction: column; gap: 7px; margin-top: 18px; }
+.habit-top { display: flex; justify-content: space-between; align-items: baseline; }
+.habit-name { font-family: var(--serif); font-size: 16px; color: var(--text-strong); }
+.habit-count { font-family: var(--serif); font-size: 14px; color: var(--text-muted); }
+.bar { height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 999px; }
+
+/* ============================ Quote ============================ */
+.quote { margin-top: 16px; padding: 26px 24px; display: grid; gap: 24px; align-items: center; }
+@media (min-width: 820px) { .quote { grid-template-columns: 190px 1fr; padding: 34px; } }
+.quote-portrait { width: 170px; height: 170px; border-radius: 50%; margin: 0 auto; }
+.quote-portrait img { border-radius: 50%; }
+.quote-mark { font-family: var(--serif); font-size: 54px; line-height: 0.6; color: var(--accent-soft); }
+.quote blockquote { margin: 12px 0 0; font-family: var(--serif); font-size: 21px; line-height: 1.45; color: var(--text-strong); }
+@media (min-width: 820px) { .quote blockquote { font-size: 25px; } }
+.quote cite { display: block; margin-top: 16px; font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+
+/* ============================ Collectibles ============================ */
+.collect { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 760px) { .collect { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .collect { grid-template-columns: repeat(6, 1fr); } }
+.ctile { padding: 12px 12px 18px; text-align: center; }
+.ctile .plate { aspect-ratio: 1 / 1; margin-bottom: 12px; }
+.ctile h4 { font-family: var(--serif); font-size: 15px; font-weight: 500; color: var(--text-strong); margin-bottom: 8px; }
+
+/* ============================ Both themes, one view ============================ */
+.split-labels { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.split-labels .eyebrow { margin: 0; }
+.split-labels .is-light { color: var(--text-muted); }
+.split {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow);
+  --split: 50%; touch-action: pan-y;
+}
+.split-pane { background: var(--ground); padding: 22px; }
+@media (min-width: 760px) { .split-pane { padding: 30px; } }
+.split-pane.is-dark { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--split)); }
+.split-seam { position: absolute; top: 0; bottom: 0; left: var(--split); width: 1px; background: rgba(255,240,215,0.45); pointer-events: none; }
+.split-handle {
+  position: absolute; top: 50%; left: var(--split);
+  width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; cursor: ew-resize;
+  background: rgba(20,14,12,0.55); border: 1px solid rgba(255,240,215,0.45);
+  backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.split-handle:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+.split-handle i { display: block; width: 2px; height: 11px; border-radius: 1px; background: rgba(255,240,215,0.72); }
+.split-hint { margin-top: 12px; font-size: 11px; letter-spacing: 0.08em; color: var(--text-muted); text-align: center; }
+
+.mock { display: flex; flex-direction: column; gap: 14px; }
+.mock-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mock-hi { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--text-strong); }
+.mock-when { font-size: 9px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: 5px; }
+.mock-avatar { width: 38px; height: 38px; flex: none; }
+.mock-avatar .face { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); opacity: 0.55; }
+.mock-avatar .orbit-dot { top: -19px; }
+.mock-card { padding: 16px; border-radius: var(--radius); background: var(--glass-fill); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 var(--glass-edge); }
+.mock-eyebrow { font-size: 9px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: 12px; }
+.mock-reading { display: flex; align-items: center; gap: 16px; }
+.mock-ring { position: relative; width: 66px; height: 66px; flex: none; }
+.mock-ring svg { transform: rotate(-90deg); }
+.mock-ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 21px; font-weight: 500; color: var(--text-strong); }
+.mock-pose { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--text-strong); }
+.mock-note { font-size: 12px; line-height: 1.6; color: var(--text-body); margin-top: 3px; }
+.mock-row { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+.mock-streak-num { font-family: var(--serif); font-size: 34px; font-weight: 500; line-height: 1; color: var(--text-strong); }
+.mock-streak-label { font-size: 10px; letter-spacing: 0.1em; color: var(--text-muted); margin-left: 8px; }
+.mock-week { display: flex; gap: 5px; margin-top: 12px; }
+.mock-week i { flex: 1; height: 20px; border-radius: 7px; background: var(--track); }
+.mock-week i.on { background: var(--accent); opacity: 0.82; }
+.mock-habit { margin-top: 10px; }
+.mock-habit:first-of-type { margin-top: 0; }
+.mock-habit span { display: flex; justify-content: space-between; font-family: var(--serif); font-size: 12px; color: var(--text-strong); margin-bottom: 5px; }
+.mock-bar { height: 5px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.mock-bar i { display: block; height: 100%; border-radius: 999px; }
+.mock-nav { display: flex; justify-content: center; gap: 12px; margin-top: 2px; }
+.mock-nav i { width: 32px; height: 32px; border-radius: 50%; background: var(--track); }
+.mock-nav i.on { background: var(--accent); opacity: 0.85; }
+
+/* ============================ Get the app ============================ */
+.appband-grid { display: grid; gap: 26px; align-items: center; }
+@media (min-width: 900px) { .appband-grid { grid-template-columns: 1fr 320px; gap: 44px; } }
+.appband h2 { font-size: 34px; font-weight: 500; color: var(--title-on-ground); line-height: 1.1; }
+@media (min-width: 900px) { .appband h2 { font-size: 48px; } }
+.appband .lede { margin-top: 16px; font-size: 15px; color: var(--text-body); max-width: 44ch; }
+.appband .stores { margin-top: 26px; }
+.app-extras { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 15px; }
+.app-extras li { display: flex; gap: 12px; align-items: flex-start; font-size: 13.5px; color: var(--text-body); }
+.app-extras svg { width: 17px; height: 17px; flex: none; margin-top: 3px; color: var(--accent-strong); }
+.app-extras b { font-family: var(--serif); font-weight: 500; font-size: 16px; color: var(--text-strong); display: block; margin-bottom: 2px; }
+
+/* ============================ Mid-page app CTA ============================ */
+.cta-strip { margin-top: 34px; padding: 24px; display: grid; gap: 18px; align-items: center; text-align: center; justify-items: center; }
+@media (min-width: 840px) { .cta-strip { grid-template-columns: auto 1fr auto; text-align: left; justify-items: start; padding: 26px 30px; gap: 22px; } }
+.cta-ico { width: 52px; height: 52px; border-radius: 16px; overflow: hidden; flex: none; border: 1px solid var(--accent-faint); }
+.cta-ico img { display: block; width: 100%; height: 100%; }
+.cta-strip h3 { font-size: 22px; font-weight: 600; color: var(--text-strong); }
+.cta-strip p { margin-top: 5px; font-size: 14px; color: var(--text-body); max-width: 52ch; }
+
+/* ============================ Pricing ============================ */
+/* a centred title with an inline badge and one italic word */
+.title-centred { text-align: center; max-width: 24ch; margin: 0 auto; }
+.title-centred em { font-style: italic; font-weight: 400; }
+.title-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 0.92em; height: 0.92em; border-radius: 50%; vertical-align: -0.08em;
+  margin: 0 0.12em; background: var(--inset-fill); border: 1px solid var(--accent-faint);
+  color: var(--accent-strong);
+}
+.title-badge svg { width: 58%; height: 58%; }
+.lede-centred { margin: 14px auto 0; text-align: center; max-width: 46ch; font-size: 15px; color: var(--text-body); }
+
+.prices { display: grid; gap: 16px; margin-top: 38px; }
+@media (min-width: 900px) { .prices { grid-template-columns: repeat(3, 1fr); } }
+.plan { padding: 26px 24px 24px; display: flex; flex-direction: column; }
+.plan-badge {
+  width: 42px; height: 42px; border-radius: 50%; margin-bottom: 22px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--inset-fill); border: 1px solid var(--accent-faint); color: var(--accent-strong);
+}
+.plan-badge svg { width: 19px; height: 19px; }
+.plan-name { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--text-strong); }
+.plan-cost { display: flex; align-items: baseline; gap: 8px; margin: 16px 0 14px; }
+.plan-price { font-family: var(--serif); font-size: 42px; font-weight: 500; font-style: italic; line-height: 1; color: var(--text-strong); }
+.plan-suffix { font-size: 12.5px; color: var(--text-muted); }
+.plan-blurb { font-size: 13.5px; line-height: 1.6; color: var(--text-body); margin-bottom: 24px; }
+.plan .btn { width: 100%; margin-top: auto; }
+/* the highlighted tier — filled, not just outlined */
+.plan-featured { background: linear-gradient(165deg, rgba(50,14,59,0.16) 0%, rgba(50,14,59,0.07) 100%); border-color: var(--accent-soft); }
+.band-dark .plan-featured { background: linear-gradient(165deg, rgba(193,154,107,0.16) 0%, rgba(193,154,107,0.06) 100%); }
+.plan-featured .plan-badge { background: var(--btn-fill); border-color: transparent; color: var(--btn-text); }
+.plan-featured .btn-primary { background: rgba(255,248,235,0.94); color: #320E3B; }
+.plan-featured .btn-primary:hover { background: #fff; }
+
+/* ============================ FAQ ============================ */
+.faq { display: flex; flex-direction: column; gap: 10px; margin-top: 38px; }
+.faq details { border-radius: var(--radius); overflow: hidden; }
+.faq summary {
+  display: flex; align-items: center; gap: 16px; cursor: pointer;
+  padding: 17px 18px 17px 22px; list-style: none;
+  font-family: var(--serif); font-size: 17px; font-weight: 500; color: var(--text-strong);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: -3px; border-radius: var(--radius); }
+.q-arrow {
+  margin-left: auto; width: 36px; height: 36px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--btn-fill); color: var(--btn-text);
+  transition: transform 0.35s ease, background 0.3s ease;
+}
+.band-dark .q-arrow { border: 1px solid rgba(193,154,107,0.30); }
+.q-arrow svg { width: 15px; height: 15px; }
+.faq details[open] .q-arrow { transform: rotate(90deg); }
+.faq .answer { padding: 0 22px 20px; font-size: 14px; line-height: 1.7; color: var(--text-body); max-width: 74ch; }
+.faq-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 18px 18px 22px; }
+.faq-more span { font-family: var(--serif); font-size: 17px; color: var(--text-strong); }
+
+/* ============================ Contact ============================ */
+.contact { margin-top: 16px; padding: 28px 24px; display: grid; gap: 22px; }
+@media (min-width: 840px) { .contact { grid-template-columns: 1fr 1fr; padding: 34px; gap: 34px; } }
+.contact h3 { font-size: 26px; font-weight: 600; color: var(--text-strong); }
+.contact .lede { margin-top: 12px; font-size: 14.5px; color: var(--text-body); max-width: 40ch; }
+.contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.contact-list li { display: flex; gap: 13px; align-items: flex-start; }
+.contact-list svg { width: 17px; height: 17px; flex: none; margin-top: 4px; color: var(--accent-strong); }
+.contact-list b { display: block; font-size: 9px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+.contact-list a, .contact-list p { font-family: var(--serif); font-size: 17px; color: var(--text-strong); text-decoration: none; }
+.contact-list a:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ============================ Social ============================ */
+.follow { padding: 26px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+@media (min-width: 760px) { .follow { flex-direction: row; justify-content: space-between; text-align: left; padding: 30px 34px; } }
+.follow h2 { font-size: 26px; font-weight: 600; color: var(--text-strong); }
+.follow .handle { font-family: var(--serif); font-size: 15px; color: var(--accent); margin-top: 4px; }
+.soc-row { display: flex; gap: 12px; }
+.soc-btn {
+  width: 50px; height: 50px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--inset-fill); border: 1px solid var(--accent-faint);
+  color: var(--accent-strong);
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+.soc-btn:hover { transform: translateY(-2px); background: var(--btn-fill); border-color: var(--accent-soft); }
+.soc-btn svg { width: 22px; height: 22px; }
+
+/* ============================ Close + footer ============================ */
+.close { text-align: center; padding-top: 74px; }
+.close h2 { font-size: 34px; font-weight: 500; color: var(--title-on-ground); }
+@media (min-width: 900px) { .close h2 { font-size: 50px; } }
+.close p { margin: 18px auto 0; max-width: 42ch; font-size: 15px; color: var(--text-body); }
+.close .stores { margin-top: 26px; justify-content: center; }
+.close-note { margin-top: 18px; font-size: 11px; letter-spacing: 0.08em; color: var(--text-muted); }
+footer { padding: 30px 0 42px; }
+.foot-rule { height: 1px; background: var(--accent-faint); margin-bottom: 24px; }
+.foot-row { display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; font-size: 11px; letter-spacing: 0.1em; color: var(--text-muted); }
+@media (min-width: 820px) { .foot-row { flex-direction: row; justify-content: space-between; } }
+.foot-links { display: flex; gap: 18px; }
+.foot-links a { color: var(--text-muted); text-decoration: none; transition: color 0.3s ease; }
+.foot-links a:hover { color: var(--accent-strong); }
+</style>
+</head>
+<body>
+
+<header id="siteHeader" class="band-light">
+  <div class="wrap header-row">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><img src="images/app-icon.webp" alt="SnapYoga app icon"></span>
+      <span class="lockup">
+        <span class="wordmark">SnapYoga</span>
+        <span class="tagline">Listen · Guide · Activate</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#why">Why SnapYoga</a>
+      <a href="#how">How it works</a>
+      <a href="#practice">Practice</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="icon-btn" href="#community" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="icon-btn" href="#community" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10.2 9.3l4.6 2.7-4.6 2.7z" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-primary btn-sm" href="#get-the-app">Get the app</a>
+  </div>
+</header>
+
+
+<!-- ============================================================
+     BAND 1 — lavender morning: header, hero, stats
+     ============================================================ -->
+<div class="band band-light" id="top">
+  <div class="blob" style="width:520px;height:460px;left:-160px;top:180px;background:rgba(255,248,235,0.42)"></div>
+
+  <section class="hero wrap">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow" style="color: rgba(255,248,235,0.92)">Practice as you go</p>
+        <h1>Your practice, <em>gently</em><br><em>seen</em> — wherever you are</h1>
+      </div>
+      <div class="hero-aside">
+        <p class="hero-sub">Film one pose. SnapYoga reads your alignment and sends back a score and a note in plain words — the kind a good teacher would murmur as they walk past.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lead" href="#get-the-app"><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Start for free</a>
+          <a class="btn btn-ghost" href="#why">See how it works</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="plate hero-shot">
+        <img src="images/reading-hero.webp" alt="A yogi in extended side angle, with SnapYoga&rsquo;s joint markers tracing the line of the pose.">
+      </div>
+      <div class="chip chip-live"><span class="dot-live breathe"></span><span>Reading &middot; 5s</span></div>
+      <div class="chip chip-score">
+        <div class="mini-ring">
+          <svg width="38" height="38" viewBox="0 0 38 38">
+            <circle cx="19" cy="19" r="16" fill="none" stroke="rgba(50,14,59,0.14)" stroke-width="4"/>
+            <circle cx="19" cy="19" r="16" fill="none" stroke="var(--ramp-3)" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="14"/>
+          </svg>
+          <b>86</b>
+        </div>
+        <div><b>Aligned</b><span>Side angle</span></div>
+      </div>
+      <div class="chip chip-people">
+        <div class="faces"><i style="background:#C88C5A"></i><i style="background:#B4BE78"></i><i style="background:#8C7BA6"></i></div>
+        <div><b>12k+</b><span>practising today</span></div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><b>12k<i>+</i></b><span>Practising every morning</span></div>
+      <div class="stat"><b>4.9<i>/5</i></b><span>App Store rating</span></div>
+      <div class="stat"><b>3<i>min</i></b><span>A morning, that is all</span></div>
+    </div>
+  </section>
+
+  <div style="height:62px"></div>
+</div>
+
+<div class="wave wave-to-dark" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="#1a1210"><path d="M0,34 C210,104 450,112 728,64 C1000,18 1240,26 1440,78 L1440,120 L0,120 Z"/></svg></div>
+
+<!-- ============================================================
+     BAND 2 — amber evening: why SnapYoga
+     ============================================================ -->
+<div class="band band-dark" id="why">
+  <div class="blob" style="width:460px;height:420px;right:-140px;top:60px;background:rgba(193,154,107,0.16)"></div>
+  <section class="wrap pad">
+    <p class="eyebrow" style="text-align:center">Why SnapYoga</p>
+    <h2 class="section-title title-centred">A teacher&rsquo;s eye, <em>in your pocket</em></h2>
+    <div class="why-row">
+        <div class="why-col">
+<div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/></svg></div>
+          <h3>Reads you, not a video</h3>
+          <p>Your joints, angles and balance — measured against the shape the pose reaches for, and against your own last attempt.</p>
+        </div>
+        <div class="why-col">
+<div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+          <h3>One adjustment at a time</h3>
+          <p>Not twelve corrections and a wall of metrics. A single clear thing to carry into tomorrow morning.</p>
+        </div>
+        <div class="why-col">
+<div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3s5 4.2 5 9a5 5 0 0 1-10 0c0-4.8 5-9 5-9z"/><path d="M12 20v1"/></svg></div>
+          <h3>A streak that forgives</h3>
+          <p>Miss a day and the flame dims rather than dies. Rest counts as practice — the point is returning.</p>
+        </div>
+        <div class="why-col">
+<div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7"/><rect x="2" y="7" width="20" height="5" rx="1"/><path d="M12 21V7"/></svg></div>
+          <h3>Something to keep</h3>
+          <p>Every milestone hands you a small illustrated piece for the shelf. Quiet proof of the mornings you showed up.</p>
+        </div>
+    </div>
+
+    <div class="journey-head" id="how">
+      <p class="eyebrow" style="text-align:center">The journey</p>
+      <h2 class="section-title title-centred">Five steps to a <em>steadier practice</em></h2>
+    </div>
+    <div class="journey">
+        <div class="j-step">
+          <span class="j-num">01</span>
+          <h4>Unroll</h4>
+          <p>Prop the phone against a wall. No sensors, no mat markers, nothing to set up.</p>
+        </div>
+        <div class="j-step">
+          <span class="j-num">02</span>
+          <h4>Hold</h4>
+          <p>Find the shape and stay in it for five seconds. That is the whole ask.</p>
+        </div>
+        <div class="j-step">
+          <span class="j-num">03</span>
+          <h4>Listen</h4>
+          <p>A score, and one note back in plain words — the thing worth changing today.</p>
+        </div>
+        <div class="j-step">
+          <span class="j-num">04</span>
+          <h4>Return</h4>
+          <p>Tomorrow it remembers. The streak bends around rest days rather than breaking.</p>
+        </div>
+        <div class="j-step">
+          <span class="j-num">05</span>
+          <h4>Keep</h4>
+          <p>Milestones land on your shelf as small illustrated pieces you actually own.</p>
+        </div>
+    </div>
+  </section>
+</div>
+
+
+<div class="wave wave-to-light" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="#B0B5C0"><path d="M0,78 C230,16 500,6 772,50 C1030,92 1250,96 1440,44 L1440,120 L0,120 Z"/></svg></div>
+
+<!-- ============================================================
+     BAND 3 — lavender morning: how it works + what it reads
+     ============================================================ -->
+<div class="band band-light">
+
+  <section class="wrap" id="practice" style="padding-bottom:86px">
+    <div class="section-head head-split">
+      <div>
+        <p class="eyebrow">What it reads</p>
+        <h2 class="section-title">Every shape you practise.</h2>
+      </div>
+      <p class="section-lede" style="margin:0">Standing balances, arm balances, backbends, hip openers, long restorative holds — all read the same careful way.</p>
+    </div>
+
+    <div class="mosaic">
+      <a class="tile plate big" href="#get-the-app">
+        <img src="images/pose-alignment.webp" alt="A reclined alignment pose with joint markers traced along the body.">
+        <div class="tile-cap">
+          <div>
+            <h4>Structural alignment</h4>
+            <p>The long lines — spine, hips, shoulders — measured in one read.</p>
+          </div>
+          <span class="arrow-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="tile plate wide" href="#get-the-app">
+        <img src="images/pose-backbend.webp" alt="A backbend with alignment markers.">
+        <div class="tile-cap">
+          <div><h4>Backbends</h4><p>Where the bend actually comes from.</p></div>
+          <span class="arrow-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="tile plate" href="#get-the-app">
+        <img src="images/pose-crow.webp" alt="Crow pose with alignment markers.">
+        <div class="tile-cap"><div><h4>Arm balances</h4></div></div>
+      </a>
+      <a class="tile plate" href="#get-the-app">
+        <img src="images/pose-flexibility.webp" alt="A seated stretch.">
+        <div class="tile-cap"><div><h4>Hip openers</h4></div></div>
+      </a>
+      <a class="tile plate wide" href="#get-the-app">
+        <img src="images/pose-strength.webp" alt="A forearm plank.">
+        <div class="tile-cap">
+          <div><h4>Strength holds</h4><p>How long you held it, and how the line fared.</p></div>
+          <span class="arrow-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <div class="glass tile tile-note wide">
+        <h4>Sixty-four poses, and counting.</h4>
+        <p>New shapes land every season, each one taught before it&rsquo;s scored.</p>
+      </div>
+    </div>
+
+    <div class="glass cta-strip">
+      <span class="cta-ico"><img src="images/app-icon.webp" alt=""></span>
+      <div>
+        <h3>Want the reading behind every pose?</h3>
+        <p>The app is where the guidance lives — a score and a note on every hold, sequences that build on your last session, and insight that follows your practice over months.</p>
+      </div>
+      <a class="btn btn-primary" href="#get-the-app">Download free</a>
+    </div>
+  </section>
+</div>
+
+<div class="wave wave-to-dark" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="#1a1210"><path d="M0,58 C170,10 380,2 640,38 C930,78 1190,102 1440,58 L1440,120 L0,120 Z"/></svg></div>
+
+<!-- ============================================================
+     BAND 4 — amber evening: the loop + a word from a member
+     ============================================================ -->
+<div class="band band-dark" id="loop">
+  <div class="blob" style="width:520px;height:440px;left:-170px;bottom:40px;background:rgba(193,154,107,0.13)"></div>
+  <section class="wrap pad">
+    <div class="section-head">
+      <p class="eyebrow">The loop</p>
+      <h2 class="section-title">A streak you can actually keep.</h2>
+      <p class="section-lede">Small, forgiving, honest. Pick two or three habits — SnapYoga will never ask you to track your whole life.</p>
+    </div>
+    <div class="loop-grid">
+      <div class="glass panel">
+        <p class="eyebrow">Current streak</p>
+        <div class="streak-row">
+          <span class="streak-num">24</span>
+          <span class="streak-label">mornings in a row</span>
+        </div>
+        <div class="week">
+          <div class="day on"><i></i><span>M</span></div>
+          <div class="day on"><i></i><span>T</span></div>
+          <div class="day on"><i></i><span>W</span></div>
+          <div class="day"><i></i><span>T</span></div>
+          <div class="day on"><i></i><span>F</span></div>
+          <div class="day on"><i></i><span>S</span></div>
+          <div class="day today"><i></i><span>S</span></div>
+        </div>
+        <p class="panel-note">Thursday was a rest day. The streak held — rest counts as practice here.</p>
+      </div>
+      <div class="glass panel">
+        <p class="eyebrow">This week's habits</p>
+        <div class="habit">
+          <div class="habit-top"><span class="habit-name">Morning pose</span><span class="habit-count">6 / 7</span></div>
+          <div class="bar"><i style="width:86%;background:var(--accent);opacity:0.8"></i></div>
+        </div>
+        <div class="habit">
+          <div class="habit-top"><span class="habit-name">Evening breath</span><span class="habit-count">5 / 7</span></div>
+          <div class="bar"><i style="width:71%;background:var(--terracotta)"></i></div>
+        </div>
+        <div class="habit">
+          <div class="habit-top"><span class="habit-name">Body check-in</span><span class="habit-count">7 / 7</span></div>
+          <div class="bar"><i style="width:100%;background:var(--green)"></i></div>
+        </div>
+        <p class="panel-note">Three is plenty. Two is fine. One is still a practice.</p>
+      </div>
+    </div>
+
+    <div class="glass quote">
+      <div class="plate quote-portrait"><img src="images/member.webp" alt="A SnapYoga member sitting cross-legged with a notebook."></div>
+      <div>
+        <div class="quote-mark">&ldquo;</div>
+        <blockquote>I stopped needing a class to know whether I was doing it right. It tells me one thing each morning, and by Friday that one thing has usually fixed itself.</blockquote>
+        <cite>Maya R. · practising 14 months</cite>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wave wave-to-light" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="#B0B5C0"><path d="M0,34 C210,104 450,112 728,64 C1000,18 1240,26 1440,78 L1440,120 L0,120 Z"/></svg></div>
+
+<!-- ============================================================
+     BAND 5 — lavender morning: collectibles + both themes
+     ============================================================ -->
+<div class="band band-light">
+  <section class="wrap pad" id="collectibles">
+    <div class="section-head head-split">
+      <div>
+        <p class="eyebrow">The reward</p>
+        <h2 class="section-title">Something to keep.</h2>
+      </div>
+      <p class="section-lede" style="margin:0">A strap, a wheel, a well-worn block. Every milestone hands you a small illustrated piece for the shelf.</p>
+    </div>
+    <div class="collect">
+      <article class="glass ctile"><div class="plate"><img src="images/c-strap.webp" alt="Cotton strap collectible"></div><h4>Cotton strap</h4><span class="pill pill-tier">Common</span></article>
+      <article class="glass ctile"><div class="plate"><img src="images/c-block.webp" alt="Yoga block collectible"></div><h4>Yoga block</h4><span class="pill pill-tier">Common</span></article>
+      <article class="glass ctile"><div class="plate"><img src="images/c-wheel.webp" alt="Yoga wheel collectible"></div><h4>Yoga wheel</h4><span class="pill pill-tier">Rare</span></article>
+      <article class="glass ctile"><div class="plate"><img src="images/c-cushion.webp" alt="Meditation cushion collectible"></div><h4>Meditation cushion</h4><span class="pill pill-tier">Uncommon</span></article>
+      <article class="glass ctile"><div class="plate"><img src="images/c-socks.webp" alt="Grip socks collectible"></div><h4>Grip socks</h4><span class="pill pill-tier">Uncommon</span></article>
+      <article class="glass ctile"><div class="plate"><img src="images/c-bottle.webp" alt="Water bottle collectible"></div><h4>Steel bottle</h4><span class="pill pill-tier">Legendary</span></article>
+    </div>
+  </section>
+
+  <section class="wrap" id="themes" style="padding-bottom:86px">
+    <div class="section-head">
+      <p class="eyebrow">Two moods, one practice</p>
+      <h2 class="section-title">Lavender for the morning. Amber for the evening.</h2>
+      <p class="section-lede">The same screen, designed twice over — never one theme with the lights flipped. Drag the seam and watch it cross.</p>
+    </div>
+
+    <div class="split-labels">
+      <p class="eyebrow is-light">Light mode</p>
+      <p class="eyebrow">Dark mode</p>
+    </div>
+
+    <div class="split" id="split">
+      <div class="split-pane theme-light">
+        <div class="mock">
+          <div class="mock-top">
+            <div><p class="mock-when">Tuesday · 6:42 am</p><h4 class="mock-hi">Hey, Maya!</h4></div>
+            <div class="orbit mock-avatar"><div class="orbit-ring"></div><div class="orbit-spin"><div class="orbit-dot"></div></div><div class="face"></div></div>
+          </div>
+          <div class="mock-card">
+            <p class="mock-eyebrow">This morning's reading</p>
+            <div class="mock-reading">
+              <div class="mock-ring">
+                <svg width="66" height="66" viewBox="0 0 66 66">
+                  <circle cx="33" cy="33" r="28" fill="none" stroke="var(--track)" stroke-width="5"/>
+                  <circle cx="33" cy="33" r="28" fill="none" stroke="var(--ramp-3)" stroke-width="5" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="24.6"/>
+                </svg>
+                <b>86</b>
+              </div>
+              <div>
+                <div class="mock-pose">Warrior III</div>
+                <p class="mock-note">Long line, steady hold. Let the right hip roll down.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-card">
+              <p class="mock-eyebrow">Streak</p>
+              <span class="mock-streak-num">24</span><span class="mock-streak-label">mornings</span>
+              <div class="mock-week"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+            </div>
+            <div class="mock-card">
+              <p class="mock-eyebrow">Habits</p>
+              <div class="mock-habit"><span>Morning pose<em>6/7</em></span><div class="mock-bar"><i style="width:86%;background:var(--accent);opacity:0.8"></i></div></div>
+              <div class="mock-habit"><span>Evening breath<em>5/7</em></span><div class="mock-bar"><i style="width:71%;background:var(--terracotta)"></i></div></div>
+              <div class="mock-habit"><span>Body check-in<em>7/7</em></span><div class="mock-bar"><i style="width:100%;background:var(--green)"></i></div></div>
+            </div>
+          </div>
+          <div class="mock-nav"><i class="on"></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div class="split-pane theme-dark is-dark" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-top">
+            <div><p class="mock-when">Tuesday · 6:42 am</p><h4 class="mock-hi">Hey, Maya!</h4></div>
+            <div class="orbit mock-avatar"><div class="orbit-ring"></div><div class="orbit-spin"><div class="orbit-dot"></div></div><div class="face"></div></div>
+          </div>
+          <div class="mock-card">
+            <p class="mock-eyebrow">This morning's reading</p>
+            <div class="mock-reading">
+              <div class="mock-ring">
+                <svg width="66" height="66" viewBox="0 0 66 66">
+                  <circle cx="33" cy="33" r="28" fill="none" stroke="var(--track)" stroke-width="5"/>
+                  <circle cx="33" cy="33" r="28" fill="none" stroke="var(--ramp-3)" stroke-width="5" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="24.6"/>
+                </svg>
+                <b>86</b>
+              </div>
+              <div>
+                <div class="mock-pose">Warrior III</div>
+                <p class="mock-note">Long line, steady hold. Let the right hip roll down.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-card">
+              <p class="mock-eyebrow">Streak</p>
+              <span class="mock-streak-num">24</span><span class="mock-streak-label">mornings</span>
+              <div class="mock-week"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+            </div>
+            <div class="mock-card">
+              <p class="mock-eyebrow">Habits</p>
+              <div class="mock-habit"><span>Morning pose<em>6/7</em></span><div class="mock-bar"><i style="width:86%;background:var(--accent);opacity:0.8"></i></div></div>
+              <div class="mock-habit"><span>Evening breath<em>5/7</em></span><div class="mock-bar"><i style="width:71%;background:var(--terracotta)"></i></div></div>
+              <div class="mock-habit"><span>Body check-in<em>7/7</em></span><div class="mock-bar"><i style="width:100%;background:var(--green)"></i></div></div>
+            </div>
+          </div>
+          <div class="mock-nav"><i class="on"></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div class="split-seam"></div>
+      <button class="split-handle" id="splitHandle" type="button" role="slider"
+              aria-label="Reveal light or dark mode" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><i></i></button>
+    </div>
+    <p class="split-hint">Drag the seam, or use the arrow keys.</p>
+  </section>
+</div>
+
+<div class="wave wave-to-dark" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="#1a1210"><path d="M0,78 C230,16 500,6 772,50 C1030,92 1250,96 1440,44 L1440,120 L0,120 Z"/></svg></div>
+
+<!-- ============================================================
+     BAND 6 — amber evening: get the app
+     ============================================================ -->
+<div class="band band-dark" id="get-the-app">
+  <section class="wrap pad appband">
+    <div class="appband-grid">
+      <div>
+        <p class="eyebrow">Get the app</p>
+        <h2>The whole practice lives on your phone.</h2>
+        <p class="lede">The web can show you what SnapYoga does. The app is where it reads you — camera, streak, shelf and all. Free to download, free to keep using.</p>
+        <div class="stores">
+          <a class="store" href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.8-3.6 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.2 1.1 0 1.5-.7 2.8-.7s1.6.7 2.8.7 1.9-1 2.6-2c.8-1.2 1.1-2.3 1.2-2.3-.1 0-2.2-.9-2.2-3.5zM14.3 5.6c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1.1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/></svg>
+            <span><i>Download on the</i><b>App Store</b></span>
+          </a>
+          <a class="store" href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.6 2.3zM16.3 15.6l-3-3v-.2l3-3 .1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.8 1.8zM15.5 16.4L12.4 13.3 3.1 22.6c.4.4 1 .4 1.7.1l10.7-6.3M4.8 1.4c-.7-.4-1.3-.3-1.7.1l9.3 9.3 3.1-3.1L4.8 1.4z"/></svg>
+            <span><i>Get it on</i><b>Google Play</b></span>
+          </a>
+        </div>
+      </div>
+      <ul class="app-extras">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span><b>Your camera, reading live</b>Only the app can watch the pose happen.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.9 2.9M16.2 16.2l2.9 2.9M2 12h4M18 12h4M4.9 19.1l2.9-2.9M16.2 7.8l2.9-2.9"/></svg>
+          <span><b>Morning nudges</b>One gentle reminder at the hour you choose.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7"/><rect x="2" y="7" width="20" height="5" rx="1"/><path d="M12 21V7"/></svg>
+          <span><b>The collectible shelf</b>Milestone pieces land in the app, not the browser.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+          <span><b>History that follows you</b>Every reading, kept and compared over time.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div class="wave wave-to-light" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="#B0B5C0"><path d="M0,58 C170,10 380,2 640,38 C930,78 1190,102 1440,58 L1440,120 L0,120 Z"/></svg></div>
+
+<!-- ============================================================
+     BAND 7 — lavender morning: pricing
+     ============================================================ -->
+<div class="band band-light" id="pricing">
+  <div class="blob" style="width:560px;height:430px;right:-180px;top:40px;background:rgba(255,248,235,0.36)"></div>
+  <section class="wrap pad">
+    <p class="eyebrow" style="text-align:center">Pricing</p>
+    <h2 class="section-title title-centred">Simple plans for every <span class="title-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 5c2 2.4 2 5.6 0 8-2-2.4-2-5.6 0-8z"/><path d="M12 13c-2.4 1.6-5.4 1.2-7.4-.8 2.4-1.6 5.4-1.2 7.4.8z"/><path d="M12 13c2.4 1.6 5.4 1.2 7.4-.8-2.4-1.6-5.4-1.2-7.4.8z"/></svg></span> <em>practice</em></h2>
+    <p class="lede-centred">Pay for the practice, not the platform. No trial countdowns, no upsell banners mid-pose.</p>
+
+    <div class="prices">
+      <article class="glass plan">
+        <span class="plan-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4a6.4 6.4 0 0 0 9.2 9.2z"/></svg></span>
+        <span class="plan-name">Drift</span>
+        <div class="plan-cost"><span class="plan-price">$0</span><span class="plan-suffix">free, always</span></div>
+        <p class="plan-blurb">Three pose readings a week, streaks and two habits. Enough to find out whether a morning practice sticks — no card, no countdown.</p>
+        <a class="btn btn-primary" href="#get-the-app">Download free</a>
+      </article>
+      <article class="glass plan plan-featured">
+        <span class="plan-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 5c2 2.4 2 5.6 0 8-2-2.4-2-5.6 0-8z"/><path d="M12 13c-2.4 1.6-5.4 1.2-7.4-.8 2.4-1.6 5.4-1.2 7.4.8z"/><path d="M12 13c2.4 1.6 5.4 1.2 7.4-.8-2.4-1.6-5.4-1.2-7.4.8z"/></svg></span>
+        <span class="plan-name">Practice</span>
+        <div class="plan-cost"><span class="plan-price">$6</span><span class="plan-suffix">per month</span></div>
+        <p class="plan-blurb">Unlimited readings on every pose, the full habit loop with rest days, the whole collectible shelf, and history kept for good. First month free.</p>
+        <a class="btn btn-primary" href="#get-the-app">Start free month</a>
+      </article>
+      <article class="glass plan">
+        <span class="plan-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3v18M3 12h18"/><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" opacity="0.45"/></svg></span>
+        <span class="plan-name">Devotion</span>
+        <div class="plan-cost"><span class="plan-price">$48</span><span class="plan-suffix">per year · save $24</span></div>
+        <p class="plan-blurb">Everything in Practice, two months quieter on the wallet, and first look at each season of collectibles as it lands.</p>
+        <a class="btn btn-primary" href="#get-the-app">Commit for a year</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="faq" style="padding-bottom:86px">
+    <p class="eyebrow" style="text-align:center">Good questions</p>
+    <h2 class="section-title title-centred">Frequently asked <span class="title-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.3 2.5c-.6.2-.8.7-.8 1.3v.5"/><path d="M12 16.8v.2"/></svg></span> <em>questions</em></h2>
+    <p class="lede-centred">Everything people ask before their first morning. Anything else, we are one message away.</p>
+
+    <div class="faq">
+      <details class="glass" open>
+        <summary>Do I need any equipment?<span class="q-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></summary>
+        <p class="answer">A phone you can prop against a wall, and a mat if you own one. No sensors, no straps, no mat markers — SnapYoga reads the pose from the camera you already carry.</p>
+      </details>
+      <details class="glass">
+        <summary>Is it any good for beginners?<span class="q-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></summary>
+        <p class="answer">That is who it is built for. Every pose is taught before it is scored, and you only ever get one adjustment at a time, in plain words rather than Sanskrit and joint angles.</p>
+      </details>
+      <details class="glass">
+        <summary>What counts towards a streak?<span class="q-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></summary>
+        <p class="answer">One reading a day. Rest days count as practice, and a missed morning dims the flame rather than resetting you to zero — the loop is meant to be returned to, not defended.</p>
+      </details>
+      <details class="glass">
+        <summary>Can I cancel whenever I like?<span class="q-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></summary>
+        <p class="answer">Two taps, no retention screen, no email you have to reply to. Your history and your collectible shelf stay in the account whether or not you are paying.</p>
+      </details>
+      <details class="glass">
+        <summary>Which poses does it read?<span class="q-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></summary>
+        <p class="answer">Sixty-four at the moment, across standing balances, arm balances, backbends, hip openers and long restorative holds. New shapes land every season.</p>
+      </details>
+      <div class="glass faq-more">
+        <span>Still have questions?</span>
+        <a class="btn btn-primary btn-sm" href="#contact">Contact us</a>
+      </div>
+    </div>
+
+    <div class="glass contact" id="contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h3>Talk to a person.</h3>
+        <p class="lede">No ticket numbers and no chatbot. A small team reads every message, usually the same morning it arrives.</p>
+      </div>
+      <ul class="contact-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span><b>General</b><a href="mailto:hello@snapyoga.app">hello@snapyoga.app</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.7 5.7l3.8 3.8M14.5 14.5l3.8 3.8M18.3 5.7l-3.8 3.8M9.5 14.5l-3.8 3.8"/></svg><span><b>Help with the app</b><a href="mailto:support@snapyoga.app">support@snapyoga.app</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5h13a2 2 0 0 1 2 2v10a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h3"/></svg><span><b>Press &amp; partnerships</b><a href="mailto:press@snapyoga.app">press@snapyoga.app</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/></svg><span><b>Hours</b><p>Monday to Friday, 9&ndash;5 Pacific</p></span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+
+<div class="wave wave-to-dark" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="#1a1210"><path d="M0,46 C260,108 520,86 780,52 C1020,20 1230,44 1440,96 L1440,120 L0,120 Z"/></svg></div>
+
+<!-- ============================================================
+     BAND 8 — amber evening: community, close, footer
+     ============================================================ -->
+<div class="band band-dark" id="community">
+  <section class="wrap pad" style="padding-bottom:0">
+    <div class="glass follow">
+      <div>
+        <p class="eyebrow">Practice with us</p>
+        <h2>Follow along.</h2>
+        <p class="handle">@snapyoga</p>
+      </div>
+      <div class="soc-row">
+        <a class="soc-btn" href="#" aria-label="SnapYoga on YouTube">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10.2 9.3l4.6 2.7-4.6 2.7z" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="soc-btn" href="#" aria-label="SnapYoga on TikTok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.2a3.8 3.8 0 1 1-3.3-3.8"/><path d="M14 3c.4 2.6 2.2 4.3 5 4.5"/></svg>
+        </a>
+        <a class="soc-btn" href="#" aria-label="SnapYoga on Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="close">
+      <h2>Roll out the mat.</h2>
+      <p>One pose, five seconds, and an honest word back. That is all SnapYoga will ever ask of you.</p>
+      <div class="stores">
+        <a class="store" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.8-3.6 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.2 1.1 0 1.5-.7 2.8-.7s1.6.7 2.8.7 1.9-1 2.6-2c.8-1.2 1.1-2.3 1.2-2.3-.1 0-2.2-.9-2.2-3.5zM14.3 5.6c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1.1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/></svg>
+          <span><i>Download on the</i><b>App Store</b></span>
+        </a>
+        <a class="store" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.6 2.3zM16.3 15.6l-3-3v-.2l3-3 .1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.8 1.8zM15.5 16.4L12.4 13.3 3.1 22.6c.4.4 1 .4 1.7.1l10.7-6.3M4.8 1.4c-.7-.4-1.3-.3-1.7.1l9.3 9.3 3.1-3.1L4.8 1.4z"/></svg>
+          <span><i>Get it on</i><b>Google Play</b></span>
+        </a>
+      </div>
+      <p class="close-note">Free to download · no card to begin</p>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <div class="foot-rule"></div>
+    <div class="foot-row">
+      <span style="display:flex;align-items:center;gap:10px"><img src="images/app-icon-dark.webp" alt="" style="width:28px;height:28px;border-radius:9px">SnapYoga · Listen · Guide · Activate</span>
+      <div class="foot-links">
+        <a href="#faq">FAQ</a><a href="mailto:hello@snapyoga.app">Contact</a><a href="#">YouTube</a><a href="#">TikTok</a><a href="#">Instagram</a>
+      </div>
+      <span>© 2025 SnapYoga. All rights reserved.</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* The theme seam: drag it, or walk it with the arrow keys. */
+(function () {
+  const split = document.getElementById('split');
+  const handle = document.getElementById('splitHandle');
+  if (!split || !handle) return;
+
+  let pct = 50;
+  function set(next) {
+    pct = Math.min(100, Math.max(0, next));
+    split.style.setProperty('--split', pct + '%');
+    handle.setAttribute('aria-valuenow', Math.round(pct));
+  }
+  function fromPointer(e) {
+    const box = split.getBoundingClientRect();
+    set(((e.clientX - box.left) / box.width) * 100);
+  }
+
+  let dragging = false;
+  handle.addEventListener('pointerdown', function (e) { dragging = true; handle.setPointerCapture(e.pointerId); e.preventDefault(); });
+  handle.addEventListener('pointermove', function (e) { if (dragging) fromPointer(e); });
+  handle.addEventListener('pointerup', function () { dragging = false; });
+  handle.addEventListener('pointercancel', function () { dragging = false; });
+  split.addEventListener('click', function (e) { if (e.target !== handle && !handle.contains(e.target)) fromPointer(e); });
+  handle.addEventListener('keydown', function (e) {
+    const step = e.shiftKey ? 10 : 4;
+    if (e.key === 'ArrowLeft') { set(pct - step); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { set(pct + step); e.preventDefault(); }
+    if (e.key === 'Home') { set(0); e.preventDefault(); }
+    if (e.key === 'End') { set(100); e.preventDefault(); }
+  });
+  set(50);
+})();
+
+
+/* In-page links: animated in JS so they work even where CSS smooth scrolling does not,
+   and landing below the sticky bar rather than under it. */
+(function () {
+  const BAR = 88;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function goTo(el, hash) {
+    const target = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - BAR));
+    const start = window.scrollY;
+    const dist = target - start;
+    if (reduced.matches || Math.abs(dist) < 2) { window.scrollTo(0, target); done(); return; }
+    const dur = Math.min(900, Math.max(340, Math.abs(dist) * 0.45));
+    let t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      const p = Math.min(1, (ts - t0) / dur);
+      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      window.scrollTo(0, Math.round(start + dist * e));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    // if rAF never runs (background tab, blocked animation), land there anyway
+    setTimeout(function () { if (Math.abs(window.scrollY - target) > 4) window.scrollTo(0, target); }, dur + 300);
+    function done() {}
+  }
+
+  document.addEventListener("click", function (e) {
+    const a = e.target.closest("a[href^='#']");
+    if (!a) return;
+    const hash = a.getAttribute("href");
+    if (!hash || hash === "#") return;
+    const el = document.querySelector(hash);
+    if (!el) return;
+    e.preventDefault();
+    goTo(el, hash);
+    if (history.replaceState) history.replaceState(null, "", hash);
+  });
+})();
+
+/* Header lifts onto glass once the page moves. */
+const hdr = document.getElementById('siteHeader');
+function onScroll() { hdr.classList.toggle('scrolled', window.scrollY > 12); }
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+</script>
+</body>
+</html>

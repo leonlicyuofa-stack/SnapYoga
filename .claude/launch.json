@@ -1,0 +1,37 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Marketing Site",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": [".claude/marketing-server.mjs"],
+      "port": 4321,
+      "autoPort": true
+    },
+    {
+      "name": "Next.js Dev",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": ["node_modules/next/dist/bin/next", "dev", "--turbopack"],
+      "port": 9002,
+      "autoPort": true
+    },
+    {
+      "name": "Genkit Dev",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+      "runtimeArgs": ["run", "genkit:dev"],
+      "port": 4000
+    },
+    {
+      "name": "Firebase Emulator (Functions)",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+      "runtimeArgs": ["run", "serve"],
+      "port": 5001
+    },
+    {
+      "name": "Python Analysis Service",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["src/analysis-service/main.py"],
+      "port": 8080
+    }
+  ]
+}
