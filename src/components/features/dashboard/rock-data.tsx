@@ -18,6 +18,14 @@ export interface Collectible {
   story: string;
 }
 
+/**
+ * Collectibles granted the moment an account is created. The Welcome Mat's own
+ * description — "Awarded for joining the SnapYoga community" — is the contract.
+ * Accounts created before collectibles were persisted are backfilled with this
+ * same list on their next sign-in.
+ */
+export const SIGNUP_COLLECTIBLE_IDS: string[] = ['welcome_mat'];
+
 export const allCollectibles: Collectible[] = [
     { 
       id: 'welcome_mat', 

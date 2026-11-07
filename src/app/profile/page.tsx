@@ -55,10 +55,9 @@ const POSE_INTERESTS: Record<string, { label: string; image: string; category: s
 
 // Earned collectibles — placeholder, matching the collection page, until
 // earning is recorded against the account.
-const PROFILE_COLLECTED = ['welcome_mat', 'first_analysis_block', 'join_challenge_strap'];
 
 export default function ProfilePage() {
-  const { user, profile, updateUserPassword, updateUserDisplayName, signOutUser, loading: authLoading, membershipTier, isGold } = useAuth();
+  const { user, profile, updateUserPassword, updateUserDisplayName, signOutUser, loading: authLoading, membershipTier, isGold, collectedIds } = useAuth();
   // Prefer the live Firestore photoURL (updates instantly after an avatar save)
   // over the auth user's, which isn't refreshed until the next auth state change.
   const avatarUrl = profile?.photoURL || user?.photoURL;
@@ -506,13 +505,13 @@ export default function ProfilePage() {
                   <div className="space-y-1">
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                         <p style={{ fontSize: 9, letterSpacing: '0.28em', textTransform: 'uppercase', fontWeight: 500, color: isDark ? 'rgba(193,154,107,0.55)' : '#320E3B' }}>
-                          Collection · {PROFILE_COLLECTED.length} of {allCollectibles.length}
+                          Collection · {collectedIds.length} of {allCollectibles.length}
                         </p>
                         <Link href="/yoga-collection" style={{ fontSize: 11, color: acc(0.40), textDecoration: 'none' }}>See all ›</Link>
                       </div>
                       <div className="sy-rail" style={{ display: 'flex', gap: 11, overflowX: 'auto', paddingBottom: 6 }}>
                         {allCollectibles.map(c => {
-                          const got = PROFILE_COLLECTED.includes(c.id);
+                          const got = collectedIds.includes(c.id);
                           return (
                             <Link key={c.id} href="/yoga-collection" className="active:scale-95 transition-transform" style={{ flex: '0 0 66px', textAlign: 'center', textDecoration: 'none' }}>
                               <span style={{ display: 'block', width: 66, height: 66, borderRadius: '50%', overflow: 'hidden', border: `2px solid ${cardBorder}`, background: isDark ? 'rgba(255,240,215,0.07)' : 'rgba(255,255,255,0.6)', boxShadow: cardShadow }}>

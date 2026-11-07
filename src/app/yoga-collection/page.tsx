@@ -3,6 +3,7 @@
 import React from 'react';
 import { AppShell } from '@/components/layout/app-shell';
 import { useTheme } from '@/contexts/ThemeContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { allCollectibles, type Collectible } from '@/components/features/dashboard/rock-data';
 import { ArrowLeft, Check, Lock, ChevronLeft, ChevronRight, RotateCw } from 'lucide-react';
 import Link from 'next/link';
@@ -149,13 +150,13 @@ function CollectibleCard({ item, collected, t }: { item: Collectible; collected:
 
 export default function YogaCollectionPage() {
   const { isDark } = useTheme();
+  const { collectedIds } = useAuth();
   const t = tok(isDark);
 
   const railRef = React.useRef<HTMLDivElement | null>(null);
   const [index, setIndex] = React.useState(0);
 
-  // Which items are collected (demo). Progress is derived from this.
-  const collectedIds = ['welcome_mat', 'first_analysis_block', 'join_challenge_strap'];
+  // Which items are collected. Progress is derived from this.
   const collectedCount = allCollectibles.filter(c => collectedIds.includes(c.id)).length;
   const pct = Math.round((collectedCount / allCollectibles.length) * 100);
   const last = allCollectibles.length - 1;

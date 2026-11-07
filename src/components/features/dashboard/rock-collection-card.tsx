@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Collectible } from './rock-data';
+import { useAuth } from '@/contexts/AuthContext';
 import Image from 'next/image';
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -16,8 +17,8 @@ interface YogaCollectionCardProps {
 }
 
 export function RockCollectionCard({ collectibles, className }: YogaCollectionCardProps) {
+  const { collectedIds } = useAuth();
   // Simulate which items are collected for demo purposes
-  const collectedIds = ['welcome_mat', 'first_analysis_block', 'join_challenge_strap'];
 
   const getRarityClass = (rarity: Collectible['rarity']) => {
     switch(rarity) {

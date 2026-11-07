@@ -23,6 +23,7 @@ import {
 } from 'firebase/auth';
 import { auth, firestore, storage } from '@/lib/firebase/clientApp';
 import { doc, setDoc, getDoc, serverTimestamp, type DocumentData, onSnapshot } from 'firebase/firestore';
+import { SIGNUP_COLLECTIBLE_IDS } from '@/components/features/dashboard/rock-data';
 import { ref, uploadString, getDownloadURL } from 'firebase/storage';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
@@ -37,6 +38,8 @@ interface AuthContextType {
   profile: DocumentData | null;
   membershipTier: 'trial' | 'gold';
   isGold: boolean;
+  /** Ids of the collectibles this user has earned, from their profile doc. */
+  collectedIds: string[];
   loading: boolean;
   signInWithGoogle: () => Promise<void>;
   signInWithApple: () => Promise<void>;
@@ -139,11 +142,17 @@ export const createUserProfileDocument = async (user: User, additionalData: Docu
     if (!userSnap.exists()) {
       dataToSet.createdAt = serverTimestamp();
       dataToSet.membershipTier = 'trial'; // Set default tier for new users
+      dataToSet.collectedIds = [...SIGNUP_COLLECTIBLE_IDS]; // the Welcome Mat, awarded for joining
       if (additionalData.onboardingCompleted === undefined) {
         dataToSet.onboardingCompleted = false;
       }
     } else {
       dataToSet.updatedAt = serverTimestamp();
+      // Backfill accounts created before collectibles were persisted, so an
+      // existing user's collection is never emptier than it was.
+      if (!Array.isArray(userSnap.data()?.collectedIds)) {
+        dataToSet.collectedIds = [...SIGNUP_COLLECTIBLE_IDS];
+      }
       if (additionalData.onboardingCompleted === undefined) {
         dataToSet.onboardingCompleted = userSnap.data()?.onboardingCompleted || false;
       }
@@ -491,11 +500,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const membershipTier = profile?.membershipTier || 'trial';
   const isGold = membershipTier === 'gold';
 
+  // Earned collectibles ride along on the profile snapshot, so every surface
+  // reads the same live list without a second Firestore query.
+  const collectedIds: string[] = Array.isArray(profile?.collectedIds) ? profile.collectedIds : [];
+
   const value = {
     user,
     profile,
     membershipTier,
     isGold,
+    collectedIds,
     loading,
     signInWithGoogle,
     signInWithApple,

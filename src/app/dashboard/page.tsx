@@ -32,7 +32,6 @@ const COLLECTIBLE_RANK: Record<Collectible['rarity'], number> = { Common: 1, Unc
 
 // Which collectibles are earned. Placeholder for now — the same three the
 // collection page shows — until earning is recorded against the account.
-const collectedIds = ['welcome_mat', 'first_analysis_block', 'join_challenge_strap'];
 
 function tok(isDark: boolean) {
   return {
@@ -132,7 +131,7 @@ function Ring({ size, stroke, pct, color, track, textColor, label, centerTop, ce
 }
 
 export default function DashboardPage() {
-  const { user }                = useAuth();
+  const { user, collectedIds }  = useAuth();
   const { isDark }              = useTheme();
   const t                       = tok(isDark);
   const router                  = useRouter();
