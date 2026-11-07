@@ -24,6 +24,7 @@ import { collection, getDocs, query, where } from 'firebase/firestore';
 import { format, startOfMonth, endOfMonth, getDaysInMonth, startOfWeek, addDays, getDate } from 'date-fns';
 import { ensureChallengeStarted, computeChallengeDay } from '@/lib/challenge-progress';
 import { loadPracticeDays, readStreak, currentStreak, streakFromDays, todayStillOpen, dayKey } from '@/lib/practice-streak';
+import { artUrl } from '@/lib/collectible-art';
 
 const FONT_PANCAKE = "'Cormorant Garamond', Georgia, serif";
 // The brand guide gives serif to titles and numbers, and system sans to labels,
@@ -683,7 +684,7 @@ export default function ChallengesPage() {
             {[
               { key: 'cash',  art: null, icon: <Gift className="h-4 w-4" style={{ color: acc(0.95) }} />,  title: '$3 a friend',                  line: 'Paid when they sign up with your link.' },
               { key: 'pair',  art: null, icon: <Users className="h-4 w-4" style={{ color: acc(0.95) }} />, title: 'Practise together',            line: 'Join the same monthly challenges and compare notes.' },
-              { key: 'pouch', art: '/images/collectible_Yoga Bottle.png', icon: null,                      title: 'Unlock the Community Carafe',  line: 'A Rare collectible, earned on your first invite.' },
+              { key: 'pouch', art: artUrl('bottle'), icon: null,                                           title: 'Unlock the Community Carafe',  line: 'A Rare collectible, earned on your first invite.' },
             ].map(b => (
               <div key={b.key} style={{ display: 'flex', gap: 11, alignItems: 'flex-start' }}>
                 <span style={{ width: 34, height: 34, borderRadius: '50%', flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', background: isDark ? 'rgba(255,240,215,0.07)' : 'rgba(255,255,255,0.7)', border: `0.5px solid ${cardBorder}` }}>

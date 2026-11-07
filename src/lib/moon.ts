@@ -1,6 +1,8 @@
 // Moon-phase math, phase→practice mapping, and the daily yoga-collection prize pool.
 // Pure helpers (no external deps) so they can run on client or server.
 
+import { artUrl } from './collectible-art';
+
 export interface MoonPhase {
   index: number;   // 0..7
   name: string;
@@ -60,17 +62,18 @@ export interface Prize {
   img: string; // spaces pre-encoded for <img src>
 }
 
-// Yoga-collection prize pool (the collectible_ product art in /public/images).
+// Yoga-collection prize pool. The ids are written to Firestore as `prizeId`,
+// so they must stay stable; the art comes from the shared registry.
 export const PRIZE_POOL: Prize[] = [
-  { id: 'mat',     name: 'Yoga Mat',           img: '/images/collectible_Yoga%20Matt.png' },
-  { id: 'block',   name: 'Yoga Block',         img: '/images/collectible_Yoga_Block.png' },
-  { id: 'strap',   name: 'Yoga Strap',         img: '/images/collectible_Yoga_Strap.png' },
-  { id: 'wheel',   name: 'Yoga Wheel',         img: '/images/collectible_Yoga_Wheel.png' },
-  { id: 'socks',   name: 'Grip Socks',         img: '/images/collectible_Yoga_Grip_Socks.png' },
-  { id: 'towel',   name: 'Yoga Towel',         img: '/images/collectible_Yoga_Towels.png' },
-  { id: 'bottle',  name: 'Water Bottle',       img: '/images/collectible_Yoga%20Bottle.png' },
-  { id: 'cushion', name: 'Meditation Cushion', img: '/images/collectible_Meditation%20Cushion.png' },
-  { id: 'ball',    name: 'Stability Ball',     img: '/images/collectible_Yoga_Stability%20Ball.png' },
+  { id: 'mat',     name: 'Yoga Mat',           img: artUrl('mat') },
+  { id: 'block',   name: 'Yoga Block',         img: artUrl('block') },
+  { id: 'strap',   name: 'Yoga Strap',         img: artUrl('strap') },
+  { id: 'wheel',   name: 'Yoga Wheel',         img: artUrl('wheel') },
+  { id: 'socks',   name: 'Grip Socks',         img: artUrl('socks') },
+  { id: 'towel',   name: 'Yoga Towel',         img: artUrl('towel') },
+  { id: 'bottle',  name: 'Water Bottle',       img: artUrl('bottle') },
+  { id: 'cushion', name: 'Meditation Cushion', img: artUrl('cushion') },
+  { id: 'ball',    name: 'Stability Ball',     img: artUrl('ball') },
 ];
 
 function hashString(s: string): number {
