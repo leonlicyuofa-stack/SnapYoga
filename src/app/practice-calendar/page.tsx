@@ -105,6 +105,7 @@ export default function PracticeCalendarPage() {
   const [analysesByDate, setAnalysesByDate] = useState<Record<string, StoredAnalysis[]>>({});
   const [habitsByDate, setHabitsByDate]     = useState<Record<string, string[]>>({});
   const [drawsByDate, setDrawsByDate]       = useState<Record<string, string>>({}); // dateStr -> prizeId
+  const [drawFailed, setDrawFailed]         = useState(false);
 
   const [selectedDay, setSelectedDay] = useState(new Date());
   const [journalNote, setJournalNote] = useState('');
@@ -169,6 +170,9 @@ export default function PracticeCalendarPage() {
       const draws: Record<string, string> = {};
       snaps.forEach((s, i) => { if (s.exists() && s.data().prizeId) draws[format(weekDays[i], 'yyyy-MM-dd')] = s.data().prizeId; });
       setDrawsByDate(prev => ({ ...prev, ...draws }));
+    }).catch(err => {
+      console.error('[practice-calendar] could not load the week\'s draws', err);
+      setDrawFailed(true);
     });
   }, [user, weekOffset]);
 
@@ -196,6 +200,10 @@ export default function PracticeCalendarPage() {
           setDoc(ref, { prizeId, claimedAt: serverTimestamp() }, { merge: true });
         }
         setDrawsByDate(prev => ({ ...prev, [ds]: prizeId }));
+        setDrawFailed(false);
+      }).catch(err => {
+        console.error('[practice-calendar] could not claim today\'s draw', err);
+        setDrawFailed(true);
       });
     }
   }, [selectedDay, user]);
@@ -435,6 +443,10 @@ export default function PracticeCalendarPage() {
                           <p style={{ fontSize: 10, color: acc(0.75), margin: '2px 0 0' }}>{isToday ? 'Added to your collection · next draw tomorrow' : 'In your collection'}</p>
                         </div>
                         <span onClick={() => router.push('/yoga-collection')} style={{ marginLeft: 'auto', fontSize: 11, color: acc(0.95), fontFamily: FONT_PANCAKE, whiteSpace: 'nowrap', cursor: 'pointer' }}>View ›</span>
+                      </div>
+                    ) : drawFailed ? (
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 14, border: `0.5px dashed ${acc(0.4)}`, padding: 14, color: acc(0.9), fontFamily: FONT_PANCAKE, fontSize: 14, textAlign: 'center' }}>
+                        Today&rsquo;s draw couldn&rsquo;t be reached. It will be here next time you open the app.
                       </div>
                     ) : (
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 14, border: `0.5px dashed ${acc(0.4)}`, padding: 14, color: acc(0.9), fontFamily: FONT_PANCAKE, fontSize: 14 }}>
