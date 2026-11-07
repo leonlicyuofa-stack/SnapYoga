@@ -14,6 +14,7 @@ import { Separator } from '@/components/ui/separator';
 import { useState, useEffect } from 'react';
 import { firestore } from '@/lib/firebase/clientApp';
 import { collection, query, where, getDocs, DocumentData, serverTimestamp, doc, setDoc } from 'firebase/firestore'; // Added Firestore imports
+import { awardQuietly } from '@/lib/collectibles';
 import Image from 'next/image'; 
 import { Checkbox } from '@/components/ui/checkbox'; 
 import { useAuth } from '@/contexts/AuthContext'; 
@@ -189,6 +190,10 @@ export default function HeadstandInvitePage() {
             });
     }
     
+    // Community Carafe — awarded for inviting a friend. Once per send,
+    // not once per recipient; arrayUnion makes repeats a no-op anyway.
+    if (currentUser) awardQuietly(currentUser.uid, 'social_butterfly_bottle');
+
     toast({
         title: "Invitations Sent",
         description: `Your invites to ${selectedFriends.length} friend(s) are being sent.`,

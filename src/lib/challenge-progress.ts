@@ -2,6 +2,7 @@
 
 import { firestore } from '@/lib/firebase/clientApp';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { awardQuietly } from '@/lib/collectibles';
 import { format, differenceInCalendarDays } from 'date-fns';
 
 /** Returns the user's start date (yyyy-MM-dd) for a challenge, recording today's date the first time it's viewed. */
@@ -13,6 +14,8 @@ export async function ensureChallengeStarted(uid: string, challengeId: string): 
   }
   const startDate = format(new Date(), 'yyyy-MM-dd');
   await setDoc(ref, { startDate, startedAt: serverTimestamp() }, { merge: true });
+  // Challenge Strap — only on the first start, which is this branch.
+  awardQuietly(uid, 'join_challenge_strap');
   return startDate;
 }
 

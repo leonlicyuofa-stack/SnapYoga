@@ -17,6 +17,7 @@ import { Separator } from '@/components/ui/separator';
 import { useAuth, createUserProfileDocument } from '@/contexts/AuthContext';
 import { firestore, storage } from '@/lib/firebase/clientApp';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { awardForAnalysis, awardQuietly } from '@/lib/collectibles';
 import { ref as storageRef, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
 import { useTheme } from '@/contexts/ThemeContext';
 import { Textarea } from '@/components/ui/textarea';
@@ -199,6 +200,10 @@ export function SnapYogaPageClient() {
         // streak write must not look like a failed analysis.
         try { await recordPractice(currentUser); }
         catch (streakError) { console.error('Could not record the practice streak:', streakError); }
+        // Same reasoning for collectibles: the Insight Block, and the wheel,
+        // socks and towel when this analysis qualifies.
+        try { await awardForAnalysis(currentUser.uid, result.score); }
+        catch (awardError) { console.error('Could not award collectibles for the analysis:', awardError); }
       } catch (saveError: any) {
         console.error("Error saving analysis to Firestore:", saveError);
       }
@@ -237,6 +242,8 @@ export function SnapYogaPageClient() {
       const input: SummarizeFeedbackInput = { feedback };
       const result = await summarizeFeedback(input);
       setSummaryResult(result);
+      // Meditation Cushion — awarded for giving feedback on an analysis.
+      if (currentUser) awardQuietly(currentUser.uid, 'feedback_bolster');
       toast({
         title: "Feedback Submitted",
         description: "Thank you! Your feedback has been summarized.",
