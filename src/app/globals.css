@@ -182,9 +182,15 @@
   }
   .sy-cta:disabled { opacity: 0.5; cursor: not-allowed; }
 
+  /* Frosted glass card. Four layers, per the brand guide: a gradient fill (not a
+     flat tint), a bright inset top highlight (the "glass edge"), a quieter outer
+     hairline, and a soft drop shadow. These are the same values the profile and
+     dashboard cards use, so auth/onboarding now read identically to the app.
+     Blur comes from the `backdrop-blur-lg` utility alongside this class. */
   .sy-card {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.30);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.14) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.40);
+    box-shadow: 0 8px 22px rgba(90, 80, 120, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.60);
   }
 
   .sy-option {
@@ -244,8 +250,9 @@
   }
 
   .dark .sy-card {
-    background: rgba(255, 255, 255, 0.03);
+    background: linear-gradient(160deg, rgba(255, 240, 215, 0.10) 0%, rgba(255, 240, 215, 0.03) 100%);
     border-color: rgba(193, 154, 107, 0.18);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 215, 0.10);
   }
 
   .dark .sy-option {
