@@ -216,8 +216,16 @@
       <div class="sw"><div class="sw-chip" style="background:linear-gradient(90deg,#3B6D11,rgba(160,195,130,.95))"></div><div class="sw-body"><div class="sw-name">Mood · Green</div><div class="sw-hex">#3B6D11 &nbsp;/&nbsp; rgba(160,195,130)</div><div class="sw-use">light deep · dark mint</div></div></div>
       <div class="sw"><div class="sw-chip" style="background:linear-gradient(90deg,#A8531C,rgba(200,140,90,.95))"></div><div class="sw-body"><div class="sw-name">Habits · Terracotta</div><div class="sw-hex">#A8531C &nbsp;/&nbsp; rgba(200,140,90)</div><div class="sw-use">light deep · dark warm</div></div></div>
       <div class="sw"><div class="sw-chip" style="background:linear-gradient(90deg,#C8785A,#C88C5A,#B4BE78,#A0C382)"></div><div class="sw-body"><div class="sw-name">Score ramp</div><div class="sw-hex">coral → amber → sage → green</div><div class="sw-use">low → high result</div></div></div>
+      <div class="sw"><div class="sw-chip" style="background:linear-gradient(90deg,#A83C28,rgba(232,131,106,.95))"></div><div class="sw-body"><div class="sw-name">Destructive · Coral</div><div class="sw-hex">#A83C28 &nbsp;/&nbsp; rgba(232,131,106)</div><div class="sw-use">destructive actions only</div></div></div>
       <div class="sw"><div class="sw-chip" style="background:linear-gradient(135deg,#5A3B66,#8A5A9A)"></div><div class="sw-body"><div class="sw-name">Session gradients</div><div class="sw-hex">amethyst · mocha · plum</div><div class="sw-use">cycle per card</div></div></div>
+      <div class="sw"><div class="sw-chip" style="background:linear-gradient(135deg,#4A2E6B,#320E3B)"></div><div class="sw-body"><div class="sw-name">Amethyst · lift &amp; hover</div><div class="sw-hex">#4A2E6B &nbsp;/&nbsp; #43154f</div><div class="sw-use">button gradient top · hover</div></div></div>
+      <div class="sw"><div class="sw-chip" style="background:linear-gradient(90deg,#9DA4B0,#0D1821)"></div><div class="sw-body"><div class="sw-name">Splash ground</div><div class="sw-hex">#9DA4B0 &nbsp;/&nbsp; #0D1821</div><div class="sw-use">full-screen loader</div></div></div>
     </div>
+
+    <h3>The token vocabulary</h3>
+    <p class="say">The marketing site names every one of these, and new work should reach for the <b style="color:var(--ink)">name</b>, not the literal. A section written in tokens restyles itself when it moves between grounds — that is how the collectibles section was moved onto ink without writing a single colour.</p>
+    <p class="say"><span class="hex">--ground · --accent · --accent-strong · --accent-soft · --accent-faint · --title-on-ground · --text-strong · --text-body · --text-muted · --glass-fill · --glass-line · --glass-edge · --glass-shadow · --inset-fill · --inset-line · --btn-fill · --btn-fill-hover · --btn-text · --track · --green · --terracotta</span></p>
+    <p class="say">Note that <span class="hex">--glass-fill</span> is a <b style="color:var(--ink)">gradient</b>, not a flat tint — white .22→.11 in light, parchment .07→.035 in dark — and that <span class="hex">--glass-edge</span> is a separate, brighter hairline from <span class="hex">--glass-line</span>.</p>
   </section>
 
   <section>
@@ -229,11 +237,14 @@
       <div class="type-row"><span class="demo-serif" style="font-size:34px;font-weight:500;letter-spacing:.05em">SnapYoga</span><span class="t-spec">Wordmark · serif 500 · 28px · always the largest</span></div>
       <div class="type-row"><span class="demo-serif" style="font-size:26px;font-weight:600">Hey, Yogi!</span><span class="t-spec">Hero title · serif 600 · 24–26px</span></div>
       <div class="type-row"><span class="demo-serif" style="font-size:18px;font-weight:600">Yoga goals</span><span class="t-spec">Card heading · serif 600 · 18px</span></div>
+      <div class="type-row"><span class="demo-serif" style="font-size:17px;font-weight:600;letter-spacing:.01em">Begin your practice</span><span class="t-spec">Button label · serif 600 · 17px</span></div>
       <div class="type-row"><span class="demo-eyebrow">This Week</span><span class="t-spec">Eyebrow · sans 600 · 9–11px · .28em · UPPER</span></div>
+      <div class="type-row"><span class="demo-serif" style="font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase">♛ Gold</span><span class="t-spec">Tier badge · <b style="color:var(--ink)">serif</b> 600 · 9px · .10em · UPPER</span></div>
       <div class="type-row"><span style="font-size:15px;color:var(--ink-soft)">Confirm your video and add any notes.</span><span class="t-spec">Body · sans 400 · 12–15px</span></div>
       <div class="type-row"><span class="demo-serif" style="font-size:30px;font-weight:700">82<span style="font-size:15px">/100</span></span><span class="t-spec">Numerals · serif · scores, stats, streaks</span></div>
     </div>
     <p class="say" style="margin-top:14px">Sentence case everywhere except the eyebrow labels. Give uppercase eyebrows real tracking (≈.28em) and keep them small but <b style="color:var(--ink)">full-strength in colour</b> — a faint eyebrow reads as a mistake, not a whisper.</p>
+    <p class="say">The tier badge is the one uppercase label set in the <b style="color:var(--ink)">serif</b> — it sits beside a name, so it belongs to the wordmark's family rather than the interface's.</p>
   </section>
 
   <section>
@@ -243,14 +254,14 @@
     <div class="grid2">
       <div class="spec">
         <h3>Frosted glass card</h3>
-        <p class="say" style="font-size:13.5px">Every surface. Gradient fill + inset top highlight + soft drop shadow = depth. <b style="color:var(--ink)">Uniform 20px radius</b> — no mixed or notched corners.</p>
+        <p class="say" style="font-size:13.5px">Every surface. Gradient fill + inset top highlight + soft drop shadow = depth. <b style="color:var(--ink)">20px corners</b> — see the radius scale below.</p>
         <div class="stage stage-l" style="min-height:auto"><div class="glasscard l" style="width:100%"><div class="gc-h" style="color:#320E3B">Practice</div><div class="gc-s" style="color:rgba(50,14,59,.6)">On track — keep going</div></div></div>
         <div class="stage stage-d" style="min-height:auto;margin-top:10px"><div class="glasscard d" style="width:100%"><div class="gc-h" style="color:rgba(255,240,215,.9)">Practice</div><div class="gc-s" style="color:rgba(255,240,215,.5)">On track — keep going</div></div></div>
       </div>
 
       <div class="spec">
-        <h3>Buttons</h3>
-        <p class="say" style="font-size:13.5px">Primary = <b style="color:var(--ink)">filled pill</b>, serif label. Navigation = <b style="color:var(--ink)">circular icon</b>, 48px. Amethyst-filled in light, translucent-black in dark.</p>
+        <h3>Primary button — <span class="hex">GlossyButton</span></h3>
+        <p class="say" style="font-size:13.5px"><b style="color:var(--ink)">Filled pill</b>, serif label. 48px tall, radius 999, 17px serif 600, optional icon in a 30px translucent circle on the left (padding goes asymmetric when the icon is present). Light = amethyst gradient <span class="hex">#4A2E6B→#320E3B</span> + cream text; dark = translucent gold with a soft glow. Variants: <b style="color:var(--ink)">primary</b>, <b style="color:var(--ink)">ghost</b>, <b style="color:var(--ink)">coral</b> (destructive only). Every variant carries the inset top highlight. <b style="color:var(--ink)">Disabled is drawn, not dimmed</b>; loading keeps the live styling.</p>
         <div class="stage stage-l" style="flex-direction:column;gap:14px"><span class="pill">Sign Up →</span><div style="display:flex;gap:12px"><span class="circ circ-l">←</span><span class="circ circ-l">→</span></div></div>
         <div class="stage stage-d" style="flex-direction:column;gap:14px;margin-top:10px"><span class="pill gold">Login</span><div style="display:flex;gap:12px"><span class="circ circ-d">←</span><span class="circ circ-d">→</span></div></div>
       </div>
@@ -263,12 +274,28 @@
       </div>
 
       <div class="spec">
-        <h3>Circular icon nav</h3>
-        <p class="say" style="font-size:13.5px">Back and next are always the same 48px circle. On content pages a 40px variant is fine; keep the shape and fill identical.</p>
+        <h3>Navigation — the floating bottom bar</h3>
+        <p class="say" style="font-size:13.5px">A pill <span class="hex">min(340px, 100vw − 32px)</span> wide and 56px tall, floating clear of the bottom edge, blurred, with a 0.5px hairline and a soft drop shadow. Light fill is a near-opaque cream <span class="hex">rgba(255,252,248,.90)</span> — floating chrome sits over arbitrary content, so it is the one surface allowed to break the glass-transparency rule.</p>
+        <p class="say" style="font-size:13.5px">Five icons-only tabs, with <b style="color:var(--ink)">Analyze re-ordered into the centre</b>. A 52px <b style="color:var(--ink)">rolling indicator</b> (amethyst in light, gold gradient in dark) rides on top of the bar at the active tab, and the bar is masked with a 33px circle so it <b style="color:var(--ink)">dents beneath it</b>. The position is a registered custom property, so the indicator <b style="color:var(--ink)">slides</b> between tabs over 0.42s on a gentle overshoot — never jumps. Press feedback is a 0.9 scale. No labels.</p>
         <div class="stage stage-l"><span class="circ circ-l" style="width:40px;height:40px;font-size:17px">←</span><span class="circ circ-l">→</span></div>
         <div class="stage stage-d" style="margin-top:10px"><span class="circ circ-d" style="width:40px;height:40px;font-size:17px">←</span><span class="circ circ-d">→</span></div>
+        <p class="say" style="font-size:13.5px">Back/next circles inside a card keep the 48px circle (40px variant on content pages).</p>
+      </div>
+
+      <div class="spec">
+        <h3>Floating avatar</h3>
+        <p class="say" style="font-size:13.5px">A 40px avatar pinned top-right, linking to the profile. There is <b style="color:var(--ink)">no top header</b>; pages that need top controls supply their own bar, and the theme toggle lives in Settings.</p>
+      </div>
+
+      <div class="spec">
+        <h3>Icon sets</h3>
+        <p class="say" style="font-size:13.5px">Three stroke-drawn families on a 120×120 grid, with heavy rounded strokes (2.4–6) so they read as <i>drawn</i>, not as a UI font: <b style="color:var(--ink)">Habits</b> (practice, hydrate, rest, sunlight, active), <b style="color:var(--ink)">Paths</b> (flexibility, mobility, balance, strength) and <b style="color:var(--ink)">System signals</b> (moon streak, moon salutation, puffy star).</p>
       </div>
     </div>
+
+    <h3>Radius scale</h3>
+    <p class="say">One scale, used consistently — not one number. <span class="hex">999 / 50%</span> for pills, buttons, the nav bar, badges, avatars and indicators; <span class="hex">20px</span> for cards and panels, the dominant surface radius; <span class="hex">12–16px</span> for insets, chips, thumbnails and small tiles nested inside a card.</p>
+    <p class="say">The nav's notch is the single deliberate exception to “no notched corners”: it is a mask, not a corner, and it exists so the indicator reads as sitting <i>in</i> the bar rather than on it.</p>
   </section>
 
   <section>
@@ -281,7 +308,15 @@
       </div>
       <div class="spec">
         <h3>Glass &amp; light</h3>
-        <p class="say" style="font-size:13.5px">Depth comes from three layers, not borders: a subtle gradient fill, a 1px inset top highlight (the "glass edge"), and a soft outer shadow. A whisper of sparkle (≤2 marks) is allowed; heavy glow is not.</p>
+        <p class="say" style="font-size:13.5px">Depth comes from layers, not borders: a <b style="color:var(--ink)">gradient</b> fill, a bright inset top highlight (<span class="hex">--glass-edge</span>), a quieter outer hairline (<span class="hex">--glass-line</span>), and a soft, far-offset drop shadow (<span class="hex">--glass-shadow</span>). A whisper of sparkle (≤2 marks) is allowed; heavy glow is not.</p>
+      </div>
+      <div class="spec">
+        <h3>The moon</h3>
+        <p class="say" style="font-size:13.5px">The brand's second signature, and the one that carries <i>time</i>. The full-screen splash is an arc of seven hand-drawn moon phases — waxing crescent → full → waning crescent, the centre moon in the theme accent, the outer ones smaller and dipping to form the arc. A single highlight sweeps left→right across the arc as the loading indicator (2.8s cycle, one moon lit at a time), then the overlay fades out over 450ms. The moon returns in the streak and salutation icons. Phases are <b style="color:var(--ink)">drawn, never a spinner</b>.</p>
+      </div>
+      <div class="spec">
+        <h3>The motion contract</h3>
+        <p class="say" style="font-size:13.5px">Motion breathes: 4–5s pulses, 9s orbits, a 2.8s moon sweep, 0.42s for anything that slides. Transitions use a gentle overshoot (<span class="hex">cubic-bezier(.34,1.2,.5,1)</span>) rather than a bounce. <b style="color:var(--ink)">Every animation must have a reduced-motion branch</b> that stops it outright — the orbit echo, the idle bob, the nav slide and the moon sweep all do.</p>
       </div>
     </div>
   </section>
@@ -290,9 +325,33 @@
     <p class="eyebrow">Layout Patterns</p>
     <h2>How a screen is composed</h2>
     <h3>Onboarding &amp; auth</h3>
-    <p class="say">Brand lockup up top (wordmark — <b style="color:var(--ink)">always the largest text</b> — tagline, divider, orbit echo). The step's title and subtitle live <b style="color:var(--ink)">centred inside the frosted card</b>, above the content. Back/next circles sit inside the card; the theme toggle pins top-right.</p>
+    <p class="say">Brand lockup up top (wordmark — <b style="color:var(--ink)">always the largest text</b> — tagline, divider, orbit echo). The step's title and subtitle live <b style="color:var(--ink)">centred inside the frosted card</b>, above the content. Back/next circles sit inside the card.</p>
     <h3>Dashboard &amp; app</h3>
-    <p class="say">A compact greeting header (“Hey, {name}!” left, actions right) over a stack of frosted section cards, each led by a small eyebrow. Summary before detail; state shown as form (rings, dots, bars, chips) as well as number. Interactive things look interactive.</p>
+    <p class="say"><b style="color:var(--ink)">No header bar</b> — content starts at the top of the page, with a floating avatar top-right. A stack of frosted section cards, each led by a small eyebrow, over the floating bottom nav. Summary before detail; state shown as form (rings, dots, bars, chips) as well as number. Interactive things look interactive.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Marketing Surface</p>
+    <h2>Bands and waves</h2>
+    <p class="say">The marketing site is the one place both grounds appear <b style="color:var(--ink)">on the same page</b>, alternating. It is not a theme switch; it is a rhythm.</p>
+    <div class="grid2">
+      <div class="spec">
+        <h3>A band is a ground</h3>
+        <p class="say" style="font-size:13.5px">Each section is wrapped in <span class="hex">.band-light</span> or <span class="hex">.band-dark</span>, which sets the whole token vocabulary. Sections are written entirely in tokens, so <b style="color:var(--ink)">moving a section from one band to another restyles it with no edits</b> — “design each ground on its own terms”, made mechanical.</p>
+      </div>
+      <div class="spec">
+        <h3>Waves separate chapters</h3>
+        <p class="say" style="font-size:13.5px">Bands meet at a decorative wave, never a hard edge or a rule. <b style="color:var(--ink)">Fewer chapters read calmer</b> — the page settled at six bands and five waves. Each band is one idea with one job; when two bands say related things, merge them onto one continuous ground rather than adding another wave.</p>
+      </div>
+      <div class="spec">
+        <h3>Pair the art with the ground</h3>
+        <p class="say" style="font-size:13.5px">Collectible product art reads far better on ink than on lavender — the dark band gives the pieces their edge back. Check art against both grounds before deciding where a section lives.</p>
+      </div>
+      <div class="spec">
+        <h3>The ladder carries over</h3>
+        <p class="say" style="font-size:13.5px">Eyebrow → title → body is the same on marketing as it is in the app.</p>
+      </div>
+    </div>
   </section>
 
   <section>
@@ -303,8 +362,23 @@
       <div class="rule-card"><span class="tag dont">Don't</span><p><b>Don't let the page title beat the logo.</b> On onboarding the wordmark is the hero; the step heading sits smaller beneath it.</p></div>
       <div class="rule-card"><span class="tag do">Do</span><p><b>Two amethyst tones.</b> Full <span class="hex">#320E3B</span> for body and eyebrows; the same hue reads as <b>fill</b> on buttons — pair with cream, never black text.</p></div>
       <div class="rule-card"><span class="tag dont">Don't</span><p><b>Don't invert a theme.</b> Design each ground on its own terms — dark isn't light with the lights off. Gold leads dark; amethyst leads light.</p></div>
-      <div class="rule-card"><span class="tag do">Do</span><p><b>One radius, one rhythm.</b> Uniform 20px card corners; consistent eyebrow → title → body → caption ladder on every card.</p></div>
-      <div class="rule-card"><span class="tag dont">Don't</span><p><b>Don't over-animate.</b> Motion breathes (4–5s pulses, slow orbits). No blinking, no bright glows, no scattered effects — respect reduced-motion.</p></div>
+      <div class="rule-card"><span class="tag do">Do</span><p><b>One ladder, one scale.</b> Consistent eyebrow → title → body → caption on every card, and the radius scale above rather than a new number per component.</p></div>
+      <div class="rule-card"><span class="tag dont">Don't</span><p><b>Don't over-animate.</b> Motion breathes (4–5s pulses, slow orbits). No blinking, no bright glows, no scattered effects — and every animation respects reduced-motion.</p></div>
+      <div class="rule-card"><span class="tag do">Do</span><p><b>Reach for the token, not the literal.</b> A surface written in <span class="hex">--accent</span> / <span class="hex">--text-body</span> / <span class="hex">--glass-fill</span> works on either ground for free. A surface written in hex has to be rewritten.</p></div>
+      <div class="rule-card"><span class="tag dont">Don't</span><p><b>Don't put gold on lavender.</b> Gold is the dark theme's accent; on the light ground it goes muddy and illegible. Swap to amethyst — see the tier badge.</p></div>
+      <div class="rule-card"><span class="tag do">Do</span><p><b>Draw the disabled state; don't dim it.</b> Dropping a whole control to 55% opacity reads as <i>broken</i>. A flat, quiet, fully-legible control reads as <i>not yet</i>.</p></div>
+      <div class="rule-card"><span class="tag do">Do</span><p><b>Say it once.</b> The promise, the mechanism and the payoff each get one clear statement. Repeating a keyword across sections reads as padding, not emphasis — the page lost ~180 words and read more confident for it.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Housekeeping</p>
+    <h2>Known inconsistencies</h2>
+    <p class="say">Recorded here rather than quietly papered over, so the next person doesn't take either side as law.</p>
+    <div class="rules">
+      <div class="rule-card"><span class="tag dont">Open</span><p><b>Rarity tiers.</b> The app defines four (Common · Uncommon · Rare · Epic); the marketing page advertises a fifth, <b>Legendary</b>. One of the two needs to move.</p></div>
+      <div class="rule-card"><span class="tag dont">Open</span><p><b>Two colour systems co-exist.</b> The shadcn HSL tokens in <span class="hex">globals.css</span> (gold primary, terracotta secondary, sage accent, White Smoke background) predate the brand layer and do <b>not</b> describe the current identity. The <span class="hex">.sy-*</span> classes and per-component styling are what you actually see; treat the HSL block as legacy plumbing for stock shadcn parts.</p></div>
+      <div class="rule-card"><span class="tag dont">Open</span><p><b>Glass fill differs by surface.</b> The app's <span class="hex">.sy-card</span> uses a flat white .12; the marketing site uses a .22→.11 gradient. The gradient is the better-looking of the two.</p></div>
     </div>
   </section>
 
