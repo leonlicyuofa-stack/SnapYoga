@@ -51,7 +51,7 @@ export function OnboardingScaffold({
             steps={totalSteps}
             currentStep={step ? step - 1 : 0}
           />
-          <div className={cn('sy-card backdrop-blur-lg rounded-2xl p-8 w-full', cardClassName)}>
+          <div className={cn('sy-card backdrop-blur-lg rounded-[20px] p-8 w-full', cardClassName)}>
             {(title || subtitle) && (
               <div className="text-center mb-6">
                 {title && <h1 className="sy-card-heading" style={{ fontSize: 18, margin: 0 }}>{title}</h1>}

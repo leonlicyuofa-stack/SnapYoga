@@ -51,7 +51,7 @@ export default function VerifyEmailPage() {
         <div className="w-full max-w-sm space-y-7">
           <OnboardingHeader />
 
-          <main className="sy-card backdrop-blur-lg rounded-2xl p-6 text-center space-y-5">
+          <main className="sy-card backdrop-blur-lg rounded-[20px] p-6 text-center space-y-5">
             {/* Icon */}
             <div className="flex justify-center">
               <Mail className="sy-accent" style={{ width: 40, height: 40 }} />

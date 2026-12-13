@@ -376,7 +376,7 @@
     <h2>Known inconsistencies</h2>
     <p class="say">Recorded here rather than quietly papered over, so the next person doesn't take either side as law.</p>
     <div class="rules">
-      <div class="rule-card"><span class="tag dont">Open</span><p><b>Rarity tiers.</b> The app defines four (Common · Uncommon · Rare · Epic); the marketing page advertises a fifth, <b>Legendary</b>. One of the two needs to move.</p></div>
+      <div class="rule-card"><span class="tag do">Settled</span><p><b>Rarity tiers are the app's to define.</b> Four, in order: Common · Uncommon · Rare · Epic. Marketing once advertised a fifth, <i>Legendary</i>, and had three tiers wrong besides; the copy now follows <span class="hex">rock-data.tsx</span>. If a tier changes, it changes there first.</p></div>
       <div class="rule-card"><span class="tag dont">Open</span><p><b>Two colour systems co-exist.</b> The shadcn HSL tokens in <span class="hex">globals.css</span> (gold primary, terracotta secondary, sage accent, White Smoke background) predate the brand layer and do <b>not</b> describe the current identity. The <span class="hex">.sy-*</span> classes and per-component styling are what you actually see; treat the HSL block as legacy plumbing for stock shadcn parts.</p></div>
       <div class="rule-card"><span class="tag dont">Open</span><p><b>Glass fill differs by surface.</b> The app's <span class="hex">.sy-card</span> uses a flat white .12; the marketing site uses a .22→.11 gradient. The gradient is the better-looking of the two.</p></div>
     </div>

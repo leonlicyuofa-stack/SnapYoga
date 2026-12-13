@@ -254,8 +254,9 @@ a theme switch; it is a rhythm.
 
 Recorded here rather than quietly papered over, so the next person doesn't take either side as law:
 
-- **Rarity tiers.** The app defines four (`Common · Uncommon · Rare · Epic`); the marketing page
-  advertises a fifth, **Legendary**. One of the two needs to move.
+- **Rarity tiers are the app's to define.** Four, in order: `Common · Uncommon · Rare · Epic`.
+  Marketing once advertised a fifth, *Legendary*, and had three tiers wrong besides; the copy now
+  follows `rock-data.tsx`. If a tier changes, it changes there first.
 - **Two colour systems co-exist.** The shadcn HSL tokens in `globals.css` (`--primary` gold,
   `--secondary` terracotta, `--accent` sage, `--background` White Smoke) predate the brand layer and
   do **not** describe the current identity. The `.sy-*` classes and per-component styling are what

@@ -65,7 +65,7 @@ export default function SignUpPage() {
             <div className="w-full max-w-sm space-y-7">
                 <OnboardingHeader />
 
-                <main className="sy-card backdrop-blur-lg rounded-2xl p-6 space-y-6">
+                <main className="sy-card backdrop-blur-lg rounded-[20px] p-6 space-y-6">
                      <div className="text-center">
                        <h1 className="sy-card-heading" style={{ fontSize: 18, margin: 0 }}>Create account</h1>
                        <p className="sy-subtitle" style={{ fontSize: 12, letterSpacing: '0.04em', margin: '3px 0 0' }}>{"Let's get started on your journey."}</p>

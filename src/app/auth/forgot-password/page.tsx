@@ -55,7 +55,7 @@ export default function ForgotPasswordPage() {
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
         <div className="w-full max-w-sm space-y-7">
           <OnboardingHeader />
-          <main className="sy-card backdrop-blur-lg rounded-2xl p-6 text-center">
+          <main className="sy-card backdrop-blur-lg rounded-[20px] p-6 text-center">
             {emailSent ? (
               // Success state
               <div className="space-y-4 text-center">

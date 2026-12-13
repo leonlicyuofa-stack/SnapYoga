@@ -50,7 +50,7 @@ function PaymentSuccessContent() {
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
         <div className="w-full max-w-sm flex flex-col items-center">
           <OnboardingHeader className="mb-6" />
-          <div className="sy-card backdrop-blur-lg rounded-2xl p-8 w-full text-center space-y-5">
+          <div className="sy-card backdrop-blur-lg rounded-[20px] p-8 w-full text-center space-y-5">
             {status === 'loading' && (
               <>
                 <div className="mx-auto w-16 h-16 rounded-full sy-option flex items-center justify-center">
