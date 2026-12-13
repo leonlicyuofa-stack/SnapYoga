@@ -34,13 +34,19 @@ warm gold leads in dark. Copy these values exactly.
 
 | Role | Value | Use |
 |------|-------|-----|
-| Background | `linear-gradient(175deg,#B0B5C0 0%,#9DA4B0 35%,#A8A0BC 70%,#9B96B5 100%)` | full-bleed page gradient |
+| Background | `linear-gradient(175deg,#AEB0C0 0%,#A8A8BC 35%,#A3A0B8 70%,#9E9AB4 100%)` | full-bleed page gradient |
 | Amethyst | `#320E3B` | text, icons, filled buttons, accents |
 | Amethyst — lift | `#4A2E6B` | top stop of the primary-button gradient |
 | Amethyst — hover | `#43154f` | filled-button hover |
 | Cream | `rgba(255,248,235,0.96)` | hero titles **on the bare gradient only** |
 | Glass | fill `rgba(255,255,255,0.12)` · hairline `rgba(255,255,255,0.40)` | frosted cards (app) |
-| Splash | `#9DA4B0` | full-screen loader ground (the gradient's mid stop) |
+| Splash | `#A8A8BC` | full-screen loader ground (the gradient's mid stop) |
+
+The light ground's four stops are **monotonic and narrow on purpose**. An earlier version
+travelled much further and bounced (lightness ran 176 → 157 → 168 → 155), which on a page-height
+fixed background read as two different colours stacked — grey at the top, violet at the bottom —
+with a visible seam across the middle. Keep each channel falling steadily and keep the hue swing
+small; the lavender should drift, not change.
 
 ### Dark (ink evening)
 
@@ -254,8 +260,11 @@ Recorded here rather than quietly papered over, so the next person doesn't take 
   `--secondary` terracotta, `--accent` sage, `--background` White Smoke) predate the brand layer and
   do **not** describe the current identity. The `.sy-*` classes and per-component styling are what
   you actually see. Treat the HSL block as legacy plumbing for stock shadcn parts.
-- **Glass fill differs by surface.** The app's `.sy-card` uses a flat `rgba(255,255,255,0.12)`;
-  the marketing site uses a `0.22 → 0.11` gradient. The gradient is the better-looking of the two.
+- **The light ground differs between app and marketing.** The app's gradient was compressed and
+  made monotonic to fix the two-tone it showed on long pages; the marketing site still runs the
+  original `#B0B5C0 → #9B96B5`, because its wave separators are cut to those exact endpoints and
+  retuning them is a job of its own. The two are never seen side by side, and the difference is
+  slight — but it is a difference.
 
 ---
 

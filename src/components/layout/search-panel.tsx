@@ -29,7 +29,7 @@ export function SearchPanel({ open, onClose }: { open: boolean; onClose: () => v
   const acc = (a: number) => isDark ? `rgba(193,154,107,${a})` : `rgba(50,14,59,${a})`;
   const sheetBg = isDark
     ? 'radial-gradient(120% 40% at 50% 0%, #1a2230 0%, #0d1016 55%)'
-    : 'linear-gradient(175deg,#B0B5C0 0%,#9DA4B0 35%,#A8A0BC 70%,#9B96B5 100%)';
+    : 'linear-gradient(175deg,#AEB0C0 0%,#A8A8BC 35%,#A3A0B8 70%,#9E9AB4 100%)';
   const sheetBorder = isDark ? 'rgba(193,154,107,0.2)' : 'rgba(255,255,255,0.40)';
   const rowDivider = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(50,14,59,0.08)';
 

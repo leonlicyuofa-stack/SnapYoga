@@ -56,7 +56,7 @@ export function PageLoader() {
 
   // Overlay + moon colours reuse the app's existing light/dark tokens (splash surface,
   // cream/parchment fill, amethyst/gold accent) rather than introducing new literals.
-  const bg        = isDark ? '#0D1821' : '#9DA4B0';
+  const bg        = isDark ? '#0D1821' : '#A8A8BC';
   const moonColor = isDark ? 'rgba(255,240,215,0.72)' : 'rgba(255,248,235,0.9)';
   const accent    = isDark ? 'rgba(193,154,107,0.95)' : '#320E3B';
   const dim       = isDark ? 0.24 : 0.2;

@@ -24,7 +24,7 @@ export default function HomePage() {
 
   const bg = dark
     ? 'linear-gradient(175deg,#1a1210 0%,#0D1821 55%,#1a0f1e 100%)'
-    : 'linear-gradient(175deg,#B0B5C0 0%,#9DA4B0 35%,#A8A0BC 70%,#9B96B5 100%)';
+    : 'linear-gradient(175deg,#AEB0C0 0%,#A8A8BC 35%,#A3A0B8 70%,#9E9AB4 100%)';
 
   const brandColor    = dark ? 'rgba(255,240,215,0.90)' : 'rgba(255,248,235,0.93)';
   const tagColor      = dark ? 'rgba(193,154,107,0.48)' : '#320E3B';

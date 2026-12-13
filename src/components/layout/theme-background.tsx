@@ -15,7 +15,7 @@ export function ThemeBackground() {
           overflow: 'hidden',
           background: isDark
             ? 'linear-gradient(175deg,#131a24 0%,#0D1821 55%,#11121d 100%)'
-            : 'linear-gradient(175deg,#B0B5C0 0%,#9DA4B0 35%,#A8A0BC 70%,#9B96B5 100%)',
+            : 'linear-gradient(175deg,#AEB0C0 0%,#A8A8BC 35%,#A3A0B8 70%,#9E9AB4 100%)',
           transition: 'background 0.8s ease',
         }}
       >
