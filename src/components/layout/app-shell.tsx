@@ -37,7 +37,7 @@ export function AppShell({ children }: AppShellProps) {
   const homeLinkPath = user ? "/dashboard" : "/";
   
   // Routes that should not show the shell AT ALL (no top header, no bottom nav)
-  const noShellRoutes = ['/auth/signin', '/auth/signup', '/auth/verify-email', '/'];
+  const noShellRoutes = ['/auth/signin', '/auth/signup', '/auth/verify-email', '/', '/welcome', '/support', '/privacy'];
   
   if (noShellRoutes.includes(pathname) || pathname.startsWith('/onboarding') || pathname === '/testing-page-1') {
       return (

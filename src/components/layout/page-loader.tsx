@@ -24,7 +24,7 @@ function moonPath(f: number): string {
 }
 
 /**
- * Full-screen moon-phase splash for the homepage ("/"). A horizontal arc of 7 moon
+ * Full-screen moon-phase splash for the app welcome screen ("/welcome"). A horizontal arc of 7 moon
  * phases (crescent → full → crescent) whose glow travels left-to-right as the loading
  * indicator, then the overlay fades away to reveal the homepage. The root layout
  * persists across in-app navigation, so this only runs on an actual homepage page load.
@@ -40,7 +40,7 @@ export function PageLoader() {
   useEffect(() => {
     // Only act as the homepage splash — don't consume the animation on a deep-linked
     // internal route (e.g. a signed-in user redirected straight to /dashboard).
-    if (pathname !== '/') return;
+    if (pathname !== '/welcome') return;
 
     setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     setScale(Math.min(1, (window.innerWidth - 24) / ARC_WIDTH));
