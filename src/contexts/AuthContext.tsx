@@ -445,7 +445,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     try {
       await signOut(auth);
       toast({ title: 'Signed Out', description: 'You have been signed out successfully.' });
-      router.push('/');
+      router.push('/welcome');
       setUser(null);
       setProfile(null);
     } catch (error) {
